@@ -5,14 +5,10 @@ public class Shape : MonoBehaviour
 {
     public GameObject squareShepaImage;
 
-    // [HideInInspector]
+    [HideInInspector]
     public ShapeData currentShapeData;
     private List<GameObject> currentShape = new List<GameObject>();
 
-    void Start()
-    {
-        RequestNewShape(currentShapeData);
-    }
 
     public void RequestNewShape(ShapeData shapeData)
     {
