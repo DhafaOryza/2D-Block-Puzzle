@@ -33,7 +33,12 @@ public class GridManager : MonoBehaviour
                 
                 // Instantiate the square
                 GameObject square = Instantiate(gridSquare, position, Quaternion.identity) as GameObject;
-                
+
+                // Set the image color based on the position
+                GridSquare gridSquareComponent = square.GetComponent<GridSquare>();
+                bool isEven = (cords.x + cords.y) % 2 == 0; // Check if the sum of coordinates is even
+                gridSquareComponent.SetImage(isEven); // Set image based on even/odd
+
                 // Set the scale to normal size
                 square.transform.localScale = new Vector3(1f, 1f, 1f); // Set to normal size
                 
