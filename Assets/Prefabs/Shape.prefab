@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4317639204854818055}
   - component: {fileID: 5090439890334680768}
+  - component: {fileID: -763536846930585308}
   m_Layer: 5
   m_Name: Shape
   m_TagString: Untagged
@@ -50,3 +51,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   squareShepaImage: {fileID: 2868654989735246536, guid: 444fc2c354210fb47875787113a67b6c, type: 3}
   currentShapeData: {fileID: 11400000, guid: 1a983646d1b8373468c4baaebf760b3c, type: 2}
+--- !u!114 &-763536846930585308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8494441212712665409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0369658ed11ef4483c75ab7ef9a19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dragScale: {x: 0, y: 0, z: 0}

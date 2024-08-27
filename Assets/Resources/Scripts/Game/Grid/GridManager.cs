@@ -10,10 +10,21 @@ public class GridManager : MonoBehaviour
 
     readonly List<Vector2> validPositions = new();
     readonly Dictionary<Vector2Int, Node> grid = new();
+    private List<GameObject> gridSquareList = new List<GameObject>();
 
     void Start()
     {
         SpawnGridSquares();
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.CheckIfShapeCanBePlaced += CheckIfShapeCanBePlaced;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.CheckIfShapeCanBePlaced -= CheckIfShapeCanBePlaced;
     }
 
     private void SpawnGridSquares()
@@ -33,6 +44,7 @@ public class GridManager : MonoBehaviour
                 
                 // Instantiate the square
                 GameObject square = Instantiate(gridSquare, position, Quaternion.identity) as GameObject;
+                gridSquareList.Add(square);
 
                 // Set the image color based on the position
                 GridSquare gridSquareComponent = square.GetComponent<GridSquare>();
@@ -44,6 +56,19 @@ public class GridManager : MonoBehaviour
                 
                 // Set the parent and keep local scale
                 square.transform.SetParent(this.transform, false); // Use 'false' to keep local scale
+            }
+        }
+    }
+
+    private void CheckIfShapeCanBePlaced()
+    {
+        foreach (var square in gridSquareList)
+        {
+            var gridSquare = square.GetComponent<GridSquare>();
+
+            if(gridSquare.CanUseThisSquare() == true)
+            {
+                gridSquare.ActiveSquare();
             }
         }
     }

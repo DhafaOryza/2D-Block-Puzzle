@@ -4,11 +4,49 @@ using UnityEngine.UI;
 
 public class GridSquare : MonoBehaviour
 {
-    public Image normalImage;
+    public Image normalImage, hoverImage, activeImage;
     public List<Sprite> normalImages;
+
+    public bool selected { get; set; }
+    public int squareIndex { get; set; }
+    public bool squareOccupied { get; set; }
+
+    void Awake()
+    {
+        selected = false;
+        squareOccupied = false;
+    }
 
     public void SetImage(bool setFirstImage)
     {
         normalImage.GetComponent<Image>().sprite = setFirstImage ? normalImages[1] : normalImages[0];
+    }
+
+    public bool CanUseThisSquare()
+    {
+        return hoverImage.gameObject.activeSelf;
+    }
+
+    public void ActiveSquare()
+    {
+        hoverImage.gameObject.SetActive(false);
+        activeImage.gameObject.SetActive(true);
+        selected = true;
+        squareOccupied = true;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        hoverImage.gameObject.SetActive(true);
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        hoverImage.gameObject.SetActive(true);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        hoverImage.gameObject.SetActive(false);
     }
 }
