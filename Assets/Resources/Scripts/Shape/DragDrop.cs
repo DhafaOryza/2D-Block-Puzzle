@@ -11,7 +11,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public bool isPlaced = false;
 
-    
+
     void Start()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -24,6 +24,9 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     public void OnBeginDrag(PointerEventData eventData)
     {
         // Debug.Log("OnBeginDrag");
+        GetComponent<Shape>().startPosition = rectTransform.localPosition;
+        GetComponent<Shape>().shapeDragable = true;
+        rectTransform.localScale = dragScale;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -36,6 +39,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     {
         isPlaced = true;
         GameEvents.CheckIfShapeCanBePlaced();
+        rectTransform.localScale = originalScale;
     }
 
     public void OnPointerDown(PointerEventData eventData)

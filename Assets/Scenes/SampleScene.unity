@@ -914,6 +914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d78925d0f8a1b844bb70a0c36f1532b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shapeStorage: {fileID: 254902375}
   gridSize: {x: 9, y: 9}
   unityGridSize: 100
   gridSquare: {fileID: 6434406852602188953, guid: c8a6e50805e8d8b42bbd48351585bac2, type: 3}

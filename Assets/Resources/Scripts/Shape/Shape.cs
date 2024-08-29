@@ -1,14 +1,65 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Shape : MonoBehaviour
 {
     public GameObject squareShepaImage;
+    public int activeSquareCount;
 
     [HideInInspector]
     public ShapeData currentShapeData;
-    private List<GameObject> currentShape = new List<GameObject>();
+    public List<GameObject> currentShape = new List<GameObject>();
+    public Vector3 startPosition;
 
+    public int totalSquareNumber { get; set; }
+
+    public bool shapeDragable = true;
+    private RectTransform rectTransform;
+    private Canvas canvas;
+    public bool shapeActive = true;
+
+    void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+        canvas = GetComponentInParent<Canvas>();
+        shapeDragable = false;
+        shapeActive = true;
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.MoveStartToStartPosition += MoveStartToStartPosition;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.MoveStartToStartPosition -= MoveStartToStartPosition;
+    }
+
+    void Update()
+    {
+        activeSquareCount = currentShape.Count(square => square.activeSelf);
+    }
+
+    public bool isOnStartPosition()
+    {
+        return rectTransform.localPosition == startPosition;
+    }
+
+
+    public bool IsAnyOfShapeSquareActive()
+    {
+        foreach (var square in currentShape)
+        {
+            if (square.gameObject.activeSelf)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public void RequestNewShape(ShapeData shapeData)
     {
@@ -18,7 +69,7 @@ public class Shape : MonoBehaviour
     public void CreateShape(ShapeData shapeData)
     {
         currentShapeData = shapeData;
-        var totalSquareNumber = GetNumberOfSquares(shapeData);
+        totalSquareNumber = GetNumberOfSquares(shapeData);
 
         while (currentShape.Count <= totalSquareNumber)
         {
@@ -175,6 +226,14 @@ public class Shape : MonoBehaviour
         }
 
         return number;
+    }
+
+    private void MoveStartToStartPosition()
+    {
+        if (shapeDragable)
+        {
+            rectTransform.localPosition = startPosition;
+        }
     }
 
 }

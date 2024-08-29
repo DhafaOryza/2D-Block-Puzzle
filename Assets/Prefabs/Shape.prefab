@@ -27,7 +27,7 @@ RectTransform:
   m_GameObject: {fileID: 8494441212712665409}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -50,7 +50,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   squareShepaImage: {fileID: 2868654989735246536, guid: 444fc2c354210fb47875787113a67b6c, type: 3}
+  activeSquareCount: 0
   currentShapeData: {fileID: 11400000, guid: 1a983646d1b8373468c4baaebf760b3c, type: 2}
+  currentShape: []
+  startPosition: {x: 0, y: 0, z: 0}
+  shapeDragable: 1
 --- !u!114 &-763536846930585308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63,4 +67,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d0369658ed11ef4483c75ab7ef9a19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dragScale: {x: 0, y: 0, z: 0}
+  dragScale: {x: 1, y: 1, z: 1}
+  isPlaced: 0
