@@ -63,6 +63,7 @@ public class Shape : MonoBehaviour
 
     public void RequestNewShape(ShapeData shapeData)
     {
+        rectTransform.localPosition = startPosition;
         CreateShape(shapeData);
     }
 

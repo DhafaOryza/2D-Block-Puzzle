@@ -733,6 +733,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5090439890334680768, guid: 5628be5ccc04187498138d7a66b23db7, type: 3}
+      propertyPath: shapeStorage
+      value: 
+      objectReference: {fileID: 254902375}
     - target: {fileID: 8494441212712665409, guid: 5628be5ccc04187498138d7a66b23db7, type: 3}
       propertyPath: m_Name
       value: Shape

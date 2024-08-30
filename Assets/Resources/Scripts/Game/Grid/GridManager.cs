@@ -89,10 +89,27 @@ public class GridManager : MonoBehaviour
             {
                 gridSquareList[squareIndex].GetComponent<GridSquare>().PlacedShapeOnBoard();
             }
+
+            currentSelectedShape.shapeActive = false;
         }
         else
         {
             GameEvents.MoveStartToStartPosition();
+        }
+
+        var shapeDeactive = 0;
+        foreach (var shape in shapeStorage.shapes)
+        {
+            if (!shape.shapeActive)
+            {
+                shapeDeactive++;
+            }
+        }
+
+        if (shapeDeactive == 3)
+        {
+            GameEvents.RequestNewShape();
+            shapeDeactive = 0;
         }
     }
 }

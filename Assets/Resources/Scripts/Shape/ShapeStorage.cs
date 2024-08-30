@@ -6,6 +6,16 @@ public class ShapeStorage : MonoBehaviour
     public List<ShapeData> shapeDatas;
     public List<Shape> shapes;
 
+    private void OnEnable()
+    {
+        GameEvents.RequestNewShape += RequestNewShape;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.RequestNewShape -= RequestNewShape;
+    }
+
     void Start()
     {
         foreach (var shape in shapes)
@@ -27,6 +37,16 @@ public class ShapeStorage : MonoBehaviour
 
         Debug.LogError("There is no selected shape!");
         return null;
+    }
+
+    private void RequestNewShape()
+    {
+        foreach (var shape in shapes)
+        {
+            var shapeIndex = Random.Range(0, shapeDatas.Count);
+            shape.RequestNewShape(shapeDatas[shapeIndex]);
+            shape.shapeActive = true;
+        }
     }
 
 }

@@ -10,6 +10,22 @@ public class ShapeSquare : MonoBehaviour
         occupiedImage.gameObject.SetActive(false);
     }
     
+    void Update()
+    {
+        if (GetComponentInParent<Shape>().shapeActive == false)
+        {
+            DeactivateShape();
+        }
+        else if (GetComponentInParent<Shape>().shapeActive == true)
+        {
+            ActivateShape();
+        }
+        else
+        {
+            ActivateShape();
+        }
+    }
+
     public void DeactivateShape()
     {
         gameObject.GetComponent<BoxCollider2D>().enabled = false;
@@ -45,7 +61,7 @@ public class ShapeSquare : MonoBehaviour
             }
         }
     }
-    
+
     private void OnTriggerExit2D(Collider2D collider)
     {
         ActivateShape();
