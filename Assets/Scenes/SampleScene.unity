@@ -880,6 +880,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1554417081}
   - component: {fileID: 1554417082}
+  - component: {fileID: 1554417083}
   m_Layer: 5
   m_Name: GridManager
   m_TagString: Untagged
@@ -922,6 +923,19 @@ MonoBehaviour:
   gridSize: {x: 9, y: 9}
   unityGridSize: 100
   gridSquare: {fileID: 6434406852602188953, guid: c8a6e50805e8d8b42bbd48351585bac2, type: 3}
+--- !u!114 &1554417083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554417080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27c1568d87d3136488950e7771662ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  columnIndex: 000000000100000002000000030000000400000005000000060000000700000008000000
 --- !u!224 &1597764182 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4317639204854818055, guid: 5628be5ccc04187498138d7a66b23db7, type: 3}

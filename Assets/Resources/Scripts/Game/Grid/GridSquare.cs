@@ -40,6 +40,17 @@ public class GridSquare : MonoBehaviour
         squareOccupied = true;
     }
 
+    public void Deactivate()
+    {
+        activeImage.gameObject.SetActive(false);
+    }
+
+    public void ClearOccupied()
+    {
+        selected = false;
+        squareOccupied = false;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (squareOccupied == false)

@@ -12,9 +12,15 @@ public class GridManager : MonoBehaviour
     readonly List<Vector2> validPositions = new();
     readonly Dictionary<Vector2Int, Node> grid = new();
     private List<GameObject> gridSquareList = new List<GameObject>();
+    private LineIndicator lineIndicator;
 
     void Start()
     {
+        lineIndicator = GetComponent<LineIndicator>();
+        if (lineIndicator == null)
+        {
+            Debug.LogError("There's no LineIndicator component's in this gameObject");
+        }
         SpawnGridSquares();
     }
 
@@ -91,25 +97,109 @@ public class GridManager : MonoBehaviour
             }
 
             currentSelectedShape.shapeActive = false;
+
+            var shapeDeactive = 0;
+            foreach (var shape in shapeStorage.shapes)
+            {
+                if (!shape.shapeActive)
+                {
+                    shapeDeactive++;
+                }
+            }
+
+            if (shapeDeactive == 3)
+            {
+                GameEvents.RequestNewShape();
+                shapeDeactive = 0;
+            }
         }
         else
         {
             GameEvents.MoveStartToStartPosition();
         }
 
-        var shapeDeactive = 0;
-        foreach (var shape in shapeStorage.shapes)
+        CheckIfAnyLineIsCompleted();
+    }
+
+    void CheckIfAnyLineIsCompleted()
+    {
+        List<int[]> lines = new List<int[]>();
+
+        //columns
+        foreach (var column in lineIndicator.columnIndex)
         {
-            if (!shape.shapeActive)
+            lines.Add(lineIndicator.GetVerticalLine(column));
+        }
+
+        //rows
+        for (var row = 0; row < 9; row++)
+        {
+            List<int> data = new List<int>(9);
+            for (var index = 0; index < 9; index++)
             {
-                shapeDeactive++;
+                data.Add(lineIndicator.line_data[row, index]);
+            }
+
+            lines.Add(data.ToArray());
+        }
+
+        var completedLines = CheckIfSquaresAreCompleted(lines);
+
+        if (completedLines > 2)
+        {
+            //TODO: Play Bonus Animation
+        }
+
+        //TODO: Add Scores
+    }
+
+    private int CheckIfSquaresAreCompleted(List<int[]> data)
+    {
+        List<int[]> completedLines = new List<int[]>();
+
+        var linesCompleted = 0;
+
+        foreach (var line in data)
+        {
+            var lineCompleted = true;
+            foreach (var squareIndex in line)
+            {
+                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
+                if (comp.squareOccupied == false)
+                {
+                    lineCompleted = false;
+                }
+            }
+
+            if (lineCompleted)
+            {
+                completedLines.Add(line);
             }
         }
 
-        if (shapeDeactive == 3)
+        foreach (var line in completedLines)
         {
-            GameEvents.RequestNewShape();
-            shapeDeactive = 0;
+            var completed = false;
+
+            foreach (var squareIndex in line)
+            {
+                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
+                comp.Deactivate();
+                completed = true;
+            }
+
+            foreach (var squareIndex in line)
+            {
+                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
+                comp.ClearOccupied();
+            }
+
+            if (completed)
+            {
+                linesCompleted++;
+            }
         }
+
+        return linesCompleted;
     }
 }
