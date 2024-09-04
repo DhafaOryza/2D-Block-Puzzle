@@ -21,7 +21,7 @@ public class ShapeStorage : MonoBehaviour
         foreach (var shape in shapes)
         {
             var shapeIndex = Random.Range(0, shapeDatas.Count);
-            shape.CreateShape(shapeDatas[shapeIndex]);
+            shape.GenerateShape(shapeDatas[shapeIndex]);
         }
     }
 

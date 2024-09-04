@@ -55,6 +55,16 @@ MonoBehaviour:
   currentShape: []
   startPosition: {x: 0, y: 0, z: 0}
   shapeDragable: 1
+  shapeActive: 1
+  sprites:
+  - {fileID: 21300000, guid: 606e6b52f2a3eb945b4032e565b8124e, type: 3}
+  - {fileID: 21300000, guid: ceaf23f39db6e6243b2386f715fa0584, type: 3}
+  - {fileID: 21300000, guid: de1ae4d4ece6fb14f9948abe5bab181b, type: 3}
+  - {fileID: 21300000, guid: e5810083ae0a8c64ebf108c0ab5257b8, type: 3}
+  - {fileID: 21300000, guid: 7db937d9cb059654eae338fd476d4fb2, type: 3}
+  - {fileID: 21300000, guid: 547abe06827624041b25eae21fa671ec, type: 3}
+  - {fileID: 21300000, guid: 21676d55f28e206419e0a84ad7d37deb, type: 3}
+  - {fileID: 21300000, guid: e062dec9263fa6c47b552bdaad003da8, type: 3}
 --- !u!114 &-763536846930585308
 MonoBehaviour:
   m_ObjectHideFlags: 0

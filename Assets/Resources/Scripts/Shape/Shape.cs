@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Shape : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class Shape : MonoBehaviour
     private RectTransform rectTransform;
     private Canvas canvas;
     public bool shapeActive = true;
+    public List<Sprite> sprites;
 
     void Awake()
     {
@@ -61,10 +63,27 @@ public class Shape : MonoBehaviour
         return false;
     }
 
+    public void GenerateShape(ShapeData shapeData)
+    {
+        int colorIndex = Random.Range(0, sprites.Count);
+        CreateShape(shapeData);
+        foreach (var shape in currentShape)
+        {
+            var colorShape = shape.GetComponent<Image>();
+            colorShape.sprite = sprites[colorIndex];
+        }
+    }
+
     public void RequestNewShape(ShapeData shapeData)
     {
+        int colorIndex = Random.Range(0, sprites.Count);
         rectTransform.localPosition = startPosition;
         CreateShape(shapeData);
+        foreach (var shape in currentShape)
+        {
+            var colorShape = shape.GetComponent<Image>();
+            colorShape.sprite = sprites[colorIndex];
+        }
     }
 
     public void CreateShape(ShapeData shapeData)
