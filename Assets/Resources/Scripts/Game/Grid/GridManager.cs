@@ -25,6 +25,11 @@ public class GridManager : MonoBehaviour
         SpawnGridSquares();
     }
 
+    void Update()
+    {
+        CheckForMatches();
+    }
+
     private void OnEnable()
     {
         GameEvents.CheckIfShapeCanBePlaced += CheckIfShapeCanBePlaced;
@@ -124,88 +129,63 @@ public class GridManager : MonoBehaviour
             GameEvents.MoveStartToStartPosition();
         }
 
-        CheckIfAnyLineIsCompleted();
     }
 
-    void CheckIfAnyLineIsCompleted()
+    // Function to check for matches after placing a shape
+    private void CheckForMatches()
     {
-        List<int[]> lines = new List<int[]>();
-
-        //columns
-        foreach (var column in lineIndicator.columnIndex)
+        for (int x = 0; x < gridSize.x; x++)
         {
-            lines.Add(lineIndicator.GetVerticalLine(column));
-        }
-
-        //rows
-        for (var row = 0; row < 9; row++)
-        {
-            List<int> data = new List<int>(9);
-            for (var index = 0; index < 9; index++)
+            for (int y = 0; y < gridSize.y; y++)
             {
-                data.Add(lineIndicator.line_data[row, index]);
-            }
-
-            lines.Add(data.ToArray());
-        }
-
-        var completedLines = CheckIfSquaresAreCompleted(lines);
-
-        if (completedLines > 2)
-        {
-            //TODO: Play Bonus Animation
-        }
-
-        //TODO: Add Scores
-    }
-
-    private int CheckIfSquaresAreCompleted(List<int[]> data)
-    {
-        List<int[]> completedLines = new List<int[]>();
-
-        var linesCompleted = 0;
-
-        foreach (var line in data)
-        {
-            var lineCompleted = true;
-            foreach (var squareIndex in line)
-            {
-                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
-                if (comp.squareOccupied == false)
+                GridSquare currentSquare = gridSquareList[y * gridSize.x + x].GetComponent<GridSquare>();
+                if (currentSquare.squareOccupied)
                 {
-                    lineCompleted = false;
+                    // Check horizontal match
+                    if (x <= gridSize.x - 3)
+                    {
+                        if (CheckMatch(x, y, 1, 0))
+                        {
+                            RemoveMatch(x, y, 1, 0);
+                        }
+                    }
+
+                    // Check vertical match
+                    if (y <= gridSize.y - 3)
+                    {
+                        if (CheckMatch(x, y, 0, 1))
+                        {
+                            RemoveMatch(x, y, 0, 1);
+                        }
+                    }
                 }
             }
-
-            if (lineCompleted)
-            {
-                completedLines.Add(line);
-            }
         }
+    }
 
-        foreach (var line in completedLines)
+    // Check if there is a match of 3 or more in the given direction
+    private bool CheckMatch(int x, int y, int xOffset, int yOffset)
+    {
+        GridSquare startSquare = gridSquareList[y * gridSize.x + x].GetComponent<GridSquare>();
+        for (int i = 1; i < 3; i++)
         {
-            var completed = false;
-
-            foreach (var squareIndex in line)
+            GridSquare nextSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
+            if (nextSquare.activeImage.sprite != startSquare.activeImage.sprite)
             {
-                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
-                comp.Deactivate();
-                completed = true;
-            }
-
-            foreach (var squareIndex in line)
-            {
-                var comp = gridSquareList[squareIndex].GetComponent<GridSquare>();
-                comp.ClearOccupied();
-            }
-
-            if (completed)
-            {
-                linesCompleted++;
+                return false;
             }
         }
+        return true;
+    }
 
-        return linesCompleted;
+    // Remove the matched blocks
+    private void RemoveMatch(int x, int y, int xOffset, int yOffset)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            GridSquare matchedSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
+            matchedSquare.Deactivate();
+            matchedSquare.ClearOccupied();
+        }
     }
 }

@@ -25,6 +25,24 @@ public class ShapeStorage : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        int DeactivateShape = 0;
+
+        foreach (var shape in shapes)
+        {
+            if (!shape.shapeActive)
+            {
+                DeactivateShape++;
+            }
+        }
+
+        if (DeactivateShape >= 3)
+        {
+            RequestNewShape();
+        }
+    }
+
     public Shape GetCurrentSelectedShape()
     {
         foreach (var shape in shapes)

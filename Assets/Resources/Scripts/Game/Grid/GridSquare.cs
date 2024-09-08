@@ -15,6 +15,7 @@ public class GridSquare : MonoBehaviour
     {
         selected = false;
         squareOccupied = false;
+        activeImage.sprite = null;
     }
 
     public void SetImage(bool setFirstImage)
@@ -42,6 +43,7 @@ public class GridSquare : MonoBehaviour
 
     public void Deactivate()
     {
+        activeImage.sprite = null;
         activeImage.gameObject.SetActive(false);
     }
 
