@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GridManager : MonoBehaviour
 {
@@ -94,6 +95,11 @@ public class GridManager : MonoBehaviour
             foreach (var squareIndex in squareIndexes)
             {
                 gridSquareList[squareIndex].GetComponent<GridSquare>().PlacedShapeOnBoard();
+                foreach (var shapeSquare in currentSelectedShape.currentShape)
+                {
+                    Sprite shapeColor = shapeSquare.GetComponent<Image>().sprite;
+                    gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = shapeColor;
+                }
             }
 
             currentSelectedShape.shapeActive = false;
