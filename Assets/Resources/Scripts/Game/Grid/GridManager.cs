@@ -201,6 +201,9 @@ public class GridManager : MonoBehaviour
     // Remove the matched blocks
     private void RemoveMatch(int x, int y, int xOffset, int yOffset, int matchLength)
     {
+        int score = matchLength * 10;
+        GameEvents.AddScores(score);
+
         for (int i = 0; i < matchLength; i++)
         {
             GridSquare matchedSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
