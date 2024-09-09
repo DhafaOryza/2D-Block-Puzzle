@@ -139,23 +139,26 @@ public class GridManager : MonoBehaviour
             for (int y = 0; y < gridSize.y; y++)
             {
                 GridSquare currentSquare = gridSquareList[y * gridSize.x + x].GetComponent<GridSquare>();
+
                 if (currentSquare.squareOccupied)
                 {
-                    // Check horizontal match
+                    // Check for horizontal match
                     if (x <= gridSize.x - 3)
                     {
-                        if (CheckMatch(x, y, 1, 0))
+                        int horizontalMatchLength = CheckMatchLength(x, y, 1, 0);  // Check horizontal direction
+                        if (horizontalMatchLength >= 3)
                         {
-                            RemoveMatch(x, y, 1, 0);
+                            RemoveMatch(x, y, 1, 0, horizontalMatchLength);
                         }
                     }
 
-                    // Check vertical match
+                    // Check for vertical match
                     if (y <= gridSize.y - 3)
                     {
-                        if (CheckMatch(x, y, 0, 1))
+                        int verticalMatchLength = CheckMatchLength(x, y, 0, 1);  // Check vertical direction
+                        if (verticalMatchLength >= 3)
                         {
-                            RemoveMatch(x, y, 0, 1);
+                            RemoveMatch(x, y, 0, 1, verticalMatchLength);
                         }
                     }
                 }
@@ -164,27 +167,44 @@ public class GridManager : MonoBehaviour
     }
 
     // Check if there is a match of 3 or more in the given direction
-    private bool CheckMatch(int x, int y, int xOffset, int yOffset)
+    private int CheckMatchLength(int x, int y, int xOffset, int yOffset)
     {
         GridSquare startSquare = gridSquareList[y * gridSize.x + x].GetComponent<GridSquare>();
-        for (int i = 1; i < 3; i++)
+        int matchLength = 1;  // Start with the current square
+
+        // Check subsequent squares in the given direction (horizontally or vertically)
+        while (true)
         {
-            GridSquare nextSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
+            int newX = x + matchLength * xOffset;
+            int newY = y + matchLength * yOffset;
+
+            // Make sure we're within bounds
+            if (newX < 0 || newX >= gridSize.x || newY < 0 || newY >= gridSize.y)
+            {
+                break;
+            }
+
+            GridSquare nextSquare = gridSquareList[newY * gridSize.x + newX].GetComponent<GridSquare>();
+
+            // If the next square doesn't match, break out of the loop
             if (nextSquare.activeImage.sprite != startSquare.activeImage.sprite)
             {
-                return false;
+                break;
             }
+
+            matchLength++; // Increment the match length
         }
-        return true;
+
+        return matchLength;
     }
 
     // Remove the matched blocks
-    private void RemoveMatch(int x, int y, int xOffset, int yOffset)
+    private void RemoveMatch(int x, int y, int xOffset, int yOffset, int matchLength)
     {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < matchLength; i++)
         {
             GridSquare matchedSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
-            matchedSquare.Deactivate();
+            matchedSquare.Deactivate(); // Clear each square in the match
             matchedSquare.ClearOccupied();
         }
     }
