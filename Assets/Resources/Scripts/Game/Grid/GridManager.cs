@@ -134,6 +134,8 @@ public class GridManager : MonoBehaviour
     // Function to check for matches after placing a shape
     private void CheckForMatches()
     {
+        HashSet<Vector2Int> matchedBlocks = new HashSet<Vector2Int>(); // Store all matched blocks
+
         for (int x = 0; x < gridSize.x; x++)
         {
             for (int y = 0; y < gridSize.y; y++)
@@ -142,27 +144,44 @@ public class GridManager : MonoBehaviour
 
                 if (currentSquare.squareOccupied)
                 {
-                    // Check for horizontal match
+                    // Check horizontal match
                     if (x <= gridSize.x - 3)
                     {
                         int horizontalMatchLength = CheckMatchLength(x, y, 1, 0);  // Check horizontal direction
                         if (horizontalMatchLength >= 3)
                         {
-                            RemoveMatch(x, y, 1, 0, horizontalMatchLength);
+                            // Add all matched horizontal blocks to the set
+                            AddMatchedBlocksToSet(matchedBlocks, x, y, 1, 0, horizontalMatchLength);
                         }
                     }
 
-                    // Check for vertical match
+                    // Check vertical match
                     if (y <= gridSize.y - 3)
                     {
                         int verticalMatchLength = CheckMatchLength(x, y, 0, 1);  // Check vertical direction
                         if (verticalMatchLength >= 3)
                         {
-                            RemoveMatch(x, y, 0, 1, verticalMatchLength);
+                            // Add all matched vertical blocks to the set
+                            AddMatchedBlocksToSet(matchedBlocks, x, y, 0, 1, verticalMatchLength);
                         }
                     }
                 }
             }
+        }
+
+        // Remove all matched blocks
+        if (matchedBlocks.Count > 0)
+        {
+            RemoveAllMatchedBlocks(matchedBlocks);
+        }
+    }
+
+    // Add matched blocks to the set (ensures no duplicate entries)
+    private void AddMatchedBlocksToSet(HashSet<Vector2Int> matchedBlocks, int startX, int startY, int xOffset, int yOffset, int matchLength)
+    {
+        for (int i = 0; i < matchLength; i++)
+        {
+            matchedBlocks.Add(new Vector2Int(startX + i * xOffset, startY + i * yOffset));
         }
     }
 
@@ -199,16 +218,22 @@ public class GridManager : MonoBehaviour
     }
 
     // Remove the matched blocks
-    private void RemoveMatch(int x, int y, int xOffset, int yOffset, int matchLength)
+    private void RemoveAllMatchedBlocks(HashSet<Vector2Int> matchedBlocks)
     {
-        int score = matchLength * 10;
-        GameEvents.AddScores(score);
+        int totalScore = 0;
 
-        for (int i = 0; i < matchLength; i++)
+        foreach (var blockPosition in matchedBlocks)
         {
-            GridSquare matchedSquare = gridSquareList[(y + i * yOffset) * gridSize.x + (x + i * xOffset)].GetComponent<GridSquare>();
-            matchedSquare.Deactivate(); // Clear each square in the match
+            // Get the GridSquare at the block's position
+            GridSquare matchedSquare = gridSquareList[blockPosition.y * gridSize.x + blockPosition.x].GetComponent<GridSquare>();
+
+            // Clear the square and add points for each block
+            matchedSquare.Deactivate();
             matchedSquare.ClearOccupied();
+            totalScore += 10;  // Example: 10 points per block
         }
+
+        // Trigger the AddScores event with the total score
+        GameEvents.AddScores?.Invoke(totalScore);
     }
 }
