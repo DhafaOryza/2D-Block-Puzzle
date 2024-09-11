@@ -42,6 +42,12 @@ public class Shape : MonoBehaviour
     void Update()
     {
         activeSquareCount = currentShape.Count(square => square.activeSelf);
+        
+        //  fix the bug
+        if (!isOnStartPosition() && !IsAnyOfShapeSquareActive() && shapeActive == true)
+        {
+            shapeActive = false;
+        }
     }
 
     public bool isOnStartPosition()
