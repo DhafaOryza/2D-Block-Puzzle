@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class LoadAsync : MonoBehaviour
 {
     public Button levelbutton;
-    public int sceneIndex;
+    public string nameScene;
 
     void Start()
     {
@@ -15,6 +15,6 @@ public class LoadAsync : MonoBehaviour
 
     void TaskOnClick()
     {
-        SceneManager.LoadSceneAsync(sceneIndex);
+        SceneManager.LoadSceneAsync(nameScene);
     }
 }

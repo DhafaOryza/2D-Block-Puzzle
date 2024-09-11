@@ -838,7 +838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelbutton: {fileID: 0}
-  sceneIndex: 1
+  nameScene: InGame
 --- !u!114 &1861436847
 MonoBehaviour:
   m_ObjectHideFlags: 0
