@@ -235,7 +235,7 @@ public class GridManager : MonoBehaviour
 
         }
         
-        totalScore += 10;  // Example: 10 points per block
+        totalScore += 1;  // Example: 1 points per block
 
         // Trigger the AddScores event with the total score
         GameEvents.AddScores?.Invoke(totalScore);
