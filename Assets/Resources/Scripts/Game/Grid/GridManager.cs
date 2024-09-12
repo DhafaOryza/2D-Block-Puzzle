@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -224,16 +225,44 @@ public class GridManager : MonoBehaviour
 
         foreach (var blockPosition in matchedBlocks)
         {
-            // Get the GridSquare at the block's position
             GridSquare matchedSquare = gridSquareList[blockPosition.y * gridSize.x + blockPosition.x].GetComponent<GridSquare>();
 
-            // Clear the square and add points for each block
-            matchedSquare.Deactivate();
-            matchedSquare.ClearOccupied();
-            totalScore += 10;  // Example: 10 points per block
+            // Play destroy animation
+            matchedSquare.GetComponent<Animator>().SetTrigger("Destroy");
+
+            // Start coroutine to wait for the destroy animation to finish
+            StartCoroutine(WaitForDestroyAnimation(matchedSquare));
+
         }
+        
+        totalScore += 10;  // Example: 10 points per block
 
         // Trigger the AddScores event with the total score
         GameEvents.AddScores?.Invoke(totalScore);
+    }
+
+    private IEnumerator WaitForDestroyAnimation(GridSquare matchedSquare)
+    {
+        Animator animator = matchedSquare.GetComponent<Animator>();
+
+        // Wait until the animator enters the "Destroy" animation
+        while (!animator.GetCurrentAnimatorStateInfo(0).IsName("GridSquare Animation - Destroy"))
+        {
+            yield return null;
+        }
+
+        // Wait for the Destroy animation to finish
+        while (animator.GetCurrentAnimatorStateInfo(0).IsName("GridSquare Animation - Destroy") &&
+               animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
+        {
+            yield return null;
+        }
+
+        // After the animation finishes, deactivate and clear the block
+        matchedSquare.Deactivate();
+        matchedSquare.ClearOccupied();
+
+        // Optionally, you can return to the idle state here if needed
+        // animator.SetTrigger("Idle"); // If necessary, trigger the idle state explicitly
     }
 }
