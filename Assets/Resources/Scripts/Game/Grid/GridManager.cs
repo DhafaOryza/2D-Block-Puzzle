@@ -233,9 +233,11 @@ public class GridManager : MonoBehaviour
             // Start coroutine to wait for the destroy animation to finish
             StartCoroutine(WaitForDestroyAnimation(matchedSquare));
 
+            //Deactivate the Square Collider
+            matchedSquare.ClearOccupied();
         }
-        
-        totalScore += 1;  // Example: 1 points per block
+
+        totalScore += 10;  // Example: 1 points per block
 
         // Trigger the AddScores event with the total score
         GameEvents.AddScores?.Invoke(totalScore);
@@ -260,7 +262,6 @@ public class GridManager : MonoBehaviour
 
         // After the animation finishes, deactivate and clear the block
         matchedSquare.Deactivate();
-        matchedSquare.ClearOccupied();
 
         // Optionally, you can return to the idle state here if needed
         // animator.SetTrigger("Idle"); // If necessary, trigger the idle state explicitly
