@@ -1014,6 +1014,65 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5628be5ccc04187498138d7a66b23db7, type: 3}
+--- !u!1 &1025016003
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1025016005}
+  - component: {fileID: 1025016004}
+  m_Layer: 0
+  m_Name: '[ComboManager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1025016004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1025016003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f90981cd25b8c94da18db4b1c96a6cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particleSystem: {fileID: 2155070651257679272, guid: f733d2b6e61455245841041644f7d188, type: 3}
+  rankD:
+  - {fileID: 21300000, guid: bbdb709bd62305e41ad1015c9b8c89cb, type: 3}
+  rankC:
+  - {fileID: 21300000, guid: 5d61f3e7b3a86464ab1ffcfe905be6c9, type: 3}
+  rankB:
+  - {fileID: 21300000, guid: fc41792f9a423b640a8a2ba76ca3803c, type: 3}
+  rankA:
+  - {fileID: 21300000, guid: ba5eaa08fcf4b4344b0522bb930894af, type: 3}
+  rankS:
+  - {fileID: 21300000, guid: cd7db1fcd82314441be3fab79d92cc66, type: 3}
+  rankSS:
+  - {fileID: 21300000, guid: 05f217306a42ca1429164112b98a3729, type: 3}
+  rankSSS:
+  - {fileID: 21300000, guid: 230f008bec60a5c4f9984fb853b1be63, type: 3}
+--- !u!4 &1025016005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1025016003}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1353605407 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4317639204854818055, guid: 5628be5ccc04187498138d7a66b23db7, type: 3}
@@ -1190,6 +1249,7 @@ MonoBehaviour:
   gridSize: {x: 9, y: 9}
   unityGridSize: 100
   gridSquare: {fileID: 6434406852602188953, guid: c8a6e50805e8d8b42bbd48351585bac2, type: 3}
+  particleSystem: {fileID: 2155070651257679272, guid: f733d2b6e61455245841041644f7d188, type: 3}
 --- !u!114 &1554417083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1651,3 +1711,4 @@ SceneRoots:
   - {fileID: 64265811}
   - {fileID: 254902374}
   - {fileID: 2045317435}
+  - {fileID: 1025016005}

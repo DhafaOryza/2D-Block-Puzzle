@@ -10,6 +10,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] private int unityGridSize;
     public GameObject gridSquare;
     public int UnityGridSize { get { return unityGridSize; } }
+    public new ParticleSystem particleSystem;
 
     readonly List<Vector2> validPositions = new();
     readonly Dictionary<Vector2Int, Node> grid = new();
@@ -221,11 +222,17 @@ public class GridManager : MonoBehaviour
     // Remove the matched blocks
     private void RemoveAllMatchedBlocks(HashSet<Vector2Int> matchedBlocks)
     {
-        int totalScore = 0;
+        int matchSize = matchedBlocks.Count;
+
+        // Calculate the average position of all matched blocks for particle effect
+        Vector2 averagePosition = Vector2.zero;
 
         foreach (var blockPosition in matchedBlocks)
         {
             GridSquare matchedSquare = gridSquareList[blockPosition.y * gridSize.x + blockPosition.x].GetComponent<GridSquare>();
+
+            // Accumulate positions to calculate average later
+            averagePosition += (Vector2)matchedSquare.transform.position;
 
             // Play destroy animation
             matchedSquare.GetComponent<Animator>().SetTrigger("Destroy");
@@ -233,16 +240,19 @@ public class GridManager : MonoBehaviour
             // Start coroutine to wait for the destroy animation to finish
             StartCoroutine(WaitForDestroyAnimation(matchedSquare));
 
-            //Deactivate the Square Collider
+            // Deactivate the Square Collider
             matchedSquare.ClearOccupied();
         }
 
-        totalScore += 10;  // Example: 1 points per block
+        // Instantiate the particle system at the center of the matched blocks
+        averagePosition /= matchSize;
+        Instantiate(particleSystem, averagePosition, Quaternion.identity);
 
         // Trigger the AddScores event with the total score
-        GameEvents.AddScores?.Invoke(totalScore);
+        ComboManager.instance.AddMatch(matchSize);
     }
 
+    // Waiting for Animation is done and then will Deactivate shape
     private IEnumerator WaitForDestroyAnimation(GridSquare matchedSquare)
     {
         Animator animator = matchedSquare.GetComponent<Animator>();
