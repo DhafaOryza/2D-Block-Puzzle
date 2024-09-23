@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ComboManager : MonoBehaviour
 {
@@ -14,8 +13,6 @@ public class ComboManager : MonoBehaviour
     public Sprite[] rankB;
     public Sprite[] rankA;
     public Sprite[] rankS;
-    public Sprite[] rankSS;
-    public Sprite[] rankSSS;
 
     private float comboMeter = 0f;
     private float comboDecayRate = 5f;
@@ -38,8 +35,6 @@ public class ComboManager : MonoBehaviour
         comboRanks.Add(rankB, 50f);
         comboRanks.Add(rankA, 75f);
         comboRanks.Add(rankS, 100f);
-        comboRanks.Add(rankSS, 150f);
-        comboRanks.Add(rankSSS, 200f);
     }
 
     private void Update()
@@ -69,14 +64,14 @@ public class ComboManager : MonoBehaviour
             multiplier = 1.5f;
         else if (currentComboRankSprites == rankS)
             multiplier = 2.0f;
-        else if (currentComboRankSprites == rankSSS)
+        else if (currentComboRankSprites == rankS)
             multiplier = 3.0f;
 
         int points = Mathf.RoundToInt(matchSize * 10 * multiplier);
         GameEvents.AddScores?.Invoke(points);
 
         comboMeter += matchSize * comboIncreaseRate;
-        comboMeter = Mathf.Clamp(comboMeter, 0, comboThreshold + comboRanks[rankSSS]);
+        comboMeter = Mathf.Clamp(comboMeter, 0, comboThreshold + comboRanks[rankS]);
         comboDecayTimer = comboDecayDelay;
 
         Debug.Log($"Combo Meter: {comboMeter} | Rank: {currentComboRankSprites} | Points awarded: {points} | Multiplier: x{multiplier}");
@@ -85,7 +80,7 @@ public class ComboManager : MonoBehaviour
     private void DecayComboMeter()
     {
         comboMeter -= comboDecayRate * Time.deltaTime;
-        comboMeter = Mathf.Clamp(comboMeter, 0, comboThreshold + comboRanks[rankSSS]);
+        comboMeter = Mathf.Clamp(comboMeter, 0, comboThreshold + comboRanks[rankS]);
     }
 
     private void UpdateComboRank()
