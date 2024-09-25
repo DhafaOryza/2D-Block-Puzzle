@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class Scores : MonoBehaviour
 {
     public Text scoreText;
-    private int currentScore;
+    public int currentScore;
 
     void Start()
     {

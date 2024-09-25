@@ -8,6 +8,8 @@ public class Countdown : MonoBehaviour
     public Text text;
     public float timer;
     public string loseScene;
+    public Text scoreText;
+    public CalculateScore score; 
 
 
     void Update()
@@ -19,6 +21,8 @@ public class Countdown : MonoBehaviour
             
             if (timer <= 1)
             {
+                int score = int.Parse(scoreText.text);
+                FetchScoreData(score);
                 SceneManager.LoadSceneAsync(loseScene);
             }
         }
@@ -26,5 +30,10 @@ public class Countdown : MonoBehaviour
         {
             Debug.Log("You Lose");
         }
+    }
+
+    private void FetchScoreData(int newScore)
+    {
+        score.AddScore(newScore);
     }
 }

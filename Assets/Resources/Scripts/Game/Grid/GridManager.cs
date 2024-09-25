@@ -120,7 +120,7 @@ public class GridManager : MonoBehaviour
                 }
             }
 
-            if (shapeDeactive == 3)
+            if (shapeDeactive >= 3)
             {
                 GameEvents.RequestNewShape();
                 shapeDeactive = 0;
