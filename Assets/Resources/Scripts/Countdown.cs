@@ -9,7 +9,7 @@ public class Countdown : MonoBehaviour
     public float timer;
     public string loseScene;
     public Text scoreText;
-    public CalculateScore score; 
+    public CalculateScore score;
 
 
     void Update()
@@ -18,7 +18,7 @@ public class Countdown : MonoBehaviour
         {
             timer -= Time.deltaTime;
             text.text = MathF.Floor(timer).ToString();
-            
+
             if (timer <= 1)
             {
                 int score = int.Parse(scoreText.text);
@@ -34,6 +34,9 @@ public class Countdown : MonoBehaviour
 
     private void FetchScoreData(int newScore)
     {
-        score.AddScore(newScore);
+        if (newScore > 0)
+        {
+            score.AddScore(newScore);
+        }
     }
 }
