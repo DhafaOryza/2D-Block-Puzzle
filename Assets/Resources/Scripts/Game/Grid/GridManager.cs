@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class GridManager : MonoBehaviour
 {
     public ShapeStorage shapeStorage;
+    public LevelManager LevelManager;
+    public SaveSystem saveSystem;
     [SerializeField] Vector2Int gridSize;
     [SerializeField] private int unityGridSize;
     public GameObject gridSquare;
@@ -19,6 +21,19 @@ public class GridManager : MonoBehaviour
 
     void Start()
     {
+        int gridX = LevelManager.levelCollection.levelCollection[saveSystem.LoadLevelIndex()].gridSize.x;
+        int gridY = LevelManager.levelCollection.levelCollection[saveSystem.LoadLevelIndex()].gridSize.y;
+
+        if (gridX != 0 && gridY != 0)
+        {
+            gridSize = new Vector2Int(gridX, gridY);
+        }
+        else
+        {
+            gridSize = new Vector2Int(9, 9);
+            Debug.Log("LevelManager.cs not found!");
+        }
+        
         lineIndicator = GetComponent<LineIndicator>();
         if (lineIndicator == null)
         {
