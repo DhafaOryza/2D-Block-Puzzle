@@ -39,6 +39,14 @@
                 "x": 5,
                 "y": 5
             }
+        },
+        {
+            "levelNumber": 6,
+            "isLocked": true,
+            "gridSize": {
+                "x": 5,
+                "y": 5
+            }
         }
     ]
 }

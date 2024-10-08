@@ -1,18 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
+    [Header("---Audio CLips---")]
     public AudioSource audioSource;
     public List<AudioClip> audioClips;
-    public Toggle audioToggle;
+    [Header("---Sfx Clips---")]
+    public AudioSource sfxSource;
+    public List<AudioClip> sfxClips;
     private Queue<AudioClip> musicQueue = new Queue<AudioClip>();
 
 
     private void Start()
     {
-        audioToggle.isOn = audioSource.mute;
         // Shuffle and queue the music
         SetupMusicQueue();
 
@@ -25,15 +26,6 @@ public class AudioManager : MonoBehaviour
         if (!audioSource.isPlaying)
         {
             PlayNextClip();
-        }
-
-        if (audioToggle.isOn)
-        {
-            audioSource.mute = true;
-        }
-        else
-        {
-            audioSource.mute = false;
         }
     }
 
@@ -88,5 +80,15 @@ public class AudioManager : MonoBehaviour
             list[i] = list[randomIndex];
             list[randomIndex] = temp;
         }
+    }
+
+    public void TouchButtonSfx()
+    {
+        sfxSource.PlayOneShot(sfxClips[0]);
+    }
+
+    public void CancelButtonSfx()
+    {
+        sfxSource.PlayOneShot(sfxClips[1]);
     }
 }

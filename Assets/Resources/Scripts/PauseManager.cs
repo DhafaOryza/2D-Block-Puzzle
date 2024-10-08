@@ -11,7 +11,6 @@ public class PauseManager : MonoBehaviour
     private void Start()
     {
         // pause button
-        pauseButton = GetComponent<Button>();
         pauseButton.onClick.AddListener(PauseFunc);
 
         // resume button

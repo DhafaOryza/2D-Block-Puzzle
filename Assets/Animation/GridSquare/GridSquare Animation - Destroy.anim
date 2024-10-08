@@ -23,18 +23,18 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 100
-        inSlope: 40
-        outSlope: 40
+        value: 80
+        inSlope: 80
+        outSlope: 80
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: 110
-        inSlope: -150
-        outSlope: -150
+        value: 100
+        inSlope: -110
+        outSlope: -110
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -42,8 +42,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.5
         value: 25
-        inSlope: -340
-        outSlope: -340
+        inSlope: -300
+        outSlope: -300
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -62,18 +62,18 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 100
-        inSlope: 40
-        outSlope: 40
+        value: 80
+        inSlope: 80
+        outSlope: 80
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: 110
-        inSlope: -150
-        outSlope: -150
+        value: 100
+        inSlope: -110
+        outSlope: -110
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -81,8 +81,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.5
         value: 25
-        inSlope: -340
-        outSlope: -340
+        inSlope: -300
+        outSlope: -300
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -188,18 +188,18 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 100
-        inSlope: 40
-        outSlope: 40
+        value: 80
+        inSlope: 80
+        outSlope: 80
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: 110
-        inSlope: -150
-        outSlope: -150
+        value: 100
+        inSlope: -110
+        outSlope: -110
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -207,8 +207,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.5
         value: 25
-        inSlope: -340
-        outSlope: -340
+        inSlope: -300
+        outSlope: -300
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -227,18 +227,18 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 100
-        inSlope: 40
-        outSlope: 40
+        value: 80
+        inSlope: 80
+        outSlope: 80
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: 110
-        inSlope: -150
-        outSlope: -150
+        value: 100
+        inSlope: -110
+        outSlope: -110
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -246,8 +246,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.5
         value: 25
-        inSlope: -340
-        outSlope: -340
+        inSlope: -300
+        outSlope: -300
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334

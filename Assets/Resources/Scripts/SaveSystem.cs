@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class SaveSystem : MonoBehaviour
 {
@@ -13,5 +12,10 @@ public class SaveSystem : MonoBehaviour
     public int LoadLevelIndex()
     {
         return index;
+    }
+
+    public void SaveNextLevelIndex()
+    {
+        index++;
     }
 }

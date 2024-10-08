@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 public class GridSize
@@ -40,11 +41,18 @@ public class LevelManager : MonoBehaviour
 {
     private string filePath;
     public LevelCollection levelCollection;
+    public SaveSystem saveSystem;
 
     private void Start()
     {
         filePath = $"Assets/Resources/Scripts/Level/levels.json";
         LoadLevels();
+
+        Scene currentScene = SceneManager.GetActiveScene();
+        if (currentScene.name == "Win_Window")
+        {
+            UnlockedNextLevel();
+        }
     }
 
     // Create a new level or update if it already exists
@@ -141,5 +149,11 @@ public class LevelManager : MonoBehaviour
     public List<Level> GetAllLevels()
     {
         return levelCollection.levelCollection;
+    }
+
+    public void UnlockedNextLevel()
+    {
+        levelCollection.levelCollection[saveSystem.LoadLevelIndex() + 1].isLocked = false;
+        SaveLevels();
     }
 }

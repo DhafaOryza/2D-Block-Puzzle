@@ -9,6 +9,7 @@ public class Scores : MonoBehaviour
     void Start()
     {
         currentScore = 0;
+        UpdateScoreText();
     }
 
     private void OnEnable()
