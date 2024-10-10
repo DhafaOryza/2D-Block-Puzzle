@@ -33,7 +33,7 @@ public class GridManager : MonoBehaviour
             gridSize = new Vector2Int(9, 9);
             Debug.Log("LevelManager.cs not found!");
         }
-        
+
         lineIndicator = GetComponent<LineIndicator>();
         if (lineIndicator == null)
         {
@@ -63,9 +63,10 @@ public class GridManager : MonoBehaviour
         // Calculate the offset to center the grid
         Vector2Int offset = new(gridSize.x / 2, gridSize.y / 2);
 
-        for (int x = -offset.x; x < gridSize.x - offset.x; x++)
+        // Loop through x normally (left to right), but y in reverse (top to bottom)
+        for (int y = gridSize.y - offset.y - 1; y >= -offset.y; y--)
         {
-            for (int y = -offset.y; y < gridSize.y - offset.y; y++)
+            for (int x = -offset.x; x < gridSize.x - offset.x; x++)
             {
                 Vector2Int cords = new(x, y);
                 Vector2 position = new(cords.x * unityGridSize, cords.y * unityGridSize); // Adjust position for spacing
@@ -114,14 +115,19 @@ public class GridManager : MonoBehaviour
 
         if (currentSelectedShape.totalSquareNumber == squareIndexes.Count)
         {
-            foreach (var squareIndex in squareIndexes)
+            for (int i = 0; i < squareIndexes.Count; i++)
             {
+                // Get the square index from the grid
+                int squareIndex = squareIndexes[i];
+
+                // Place the shape on the grid (set the square as occupied)
                 gridSquareList[squareIndex].GetComponent<GridSquare>().PlacedShapeOnBoard();
-                foreach (var shapeSquare in currentSelectedShape.currentShape)
-                {
-                    Sprite shapeColor = shapeSquare.GetComponent<Image>().sprite;
-                    gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = shapeColor;
-                }
+
+                // Get the corresponding color index for the current shape square
+                int colorIndex = currentSelectedShape.colorsIndex[i];
+
+                // Assign the sprite to the grid square based on the colorIndex
+                gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = currentSelectedShape.sprites[colorIndex];
             }
 
             currentSelectedShape.shapeActive = false;

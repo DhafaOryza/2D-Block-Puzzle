@@ -20,6 +20,7 @@ public class Shape : MonoBehaviour
     private Canvas canvas;
     public bool shapeActive = true;
     public List<Sprite> sprites;
+    public List<int> colorsIndex;
 
     void Awake()
     {
@@ -42,7 +43,7 @@ public class Shape : MonoBehaviour
     void Update()
     {
         activeSquareCount = currentShape.Count(square => square.activeSelf);
-        
+
         //  fix the bug
         if (!isOnStartPosition() && !IsAnyOfShapeSquareActive() && shapeActive == true)
         {
@@ -71,24 +72,77 @@ public class Shape : MonoBehaviour
 
     public void GenerateShape(ShapeData shapeData)
     {
-        int colorIndex = Random.Range(0, sprites.Count);
+        // Create the shape structure (the shapeData should have the arrangement)
         CreateShape(shapeData);
-        foreach (var shape in currentShape)
+
+        // You can define here the number of different sprites you want per shape.
+        // int colorCount = 2; // For shapes like those in the image, you want 2 different colors
+
+        // Randomly select two different color indices
+        int colorIndex1 = Random.Range(0, sprites.Count);
+        int colorIndex2;
+
+        do
         {
-            var colorShape = shape.GetComponent<Image>();
-            colorShape.sprite = sprites[colorIndex];
+            colorIndex2 = Random.Range(0, sprites.Count);
+        } while (colorIndex2 == colorIndex1); // Ensure the second color is different
+
+        // Assign the first half of the shape with the first color, the second half with the second color
+        for (int i = 0; i < currentShape.Count; i++)
+        {
+            var colorShape = currentShape[i].GetComponent<Image>();
+
+            if (i < currentShape.Count / 2) // First half of squares
+            {
+                colorShape.sprite = sprites[colorIndex1];
+                if (currentShape[i].activeSelf)
+                {
+                    colorsIndex.Add(colorIndex1);
+                }
+            }
+            else // Second half of squares
+            {
+                colorShape.sprite = sprites[colorIndex2];
+                if (currentShape[i].activeSelf)
+                {
+                    colorsIndex.Add(colorIndex2);
+                }
+            }
         }
     }
 
     public void RequestNewShape(ShapeData shapeData)
     {
-        int colorIndex = Random.Range(0, sprites.Count);
         rectTransform.localPosition = startPosition;
+        colorsIndex = new List<int>();
         CreateShape(shapeData);
-        foreach (var shape in currentShape)
+
+        // int colorCount = 2; // Again, using two different colors
+
+        // Randomly select two different color indices
+        int colorIndex1 = Random.Range(0, sprites.Count);
+        int colorIndex2;
+
+        do
         {
-            var colorShape = shape.GetComponent<Image>();
-            colorShape.sprite = sprites[colorIndex];
+            colorIndex2 = Random.Range(0, sprites.Count);
+        } while (colorIndex2 == colorIndex1);
+
+        // Assign the first half of the shape with the first color, the second half with the second color
+        for (int i = 0; i < currentShape.Count; i++)
+        {
+            var colorShape = currentShape[i].GetComponent<Image>();
+
+            if (i < currentShape.Count / 2) // First half of squares
+            {
+                colorShape.sprite = sprites[colorIndex1];
+                colorsIndex.Add(colorIndex1);
+            }
+            else // Second half of squares
+            {
+                colorShape.sprite = sprites[colorIndex2];
+                colorsIndex.Add(colorIndex2);
+            }
         }
     }
 
