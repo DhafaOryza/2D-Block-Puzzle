@@ -1,6 +1,6 @@
 using System.IO;
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [System.Serializable]
@@ -39,23 +39,56 @@ public class LevelCollection
 
 public class LevelManager : MonoBehaviour
 {
-    private string filePath;
     public LevelCollection levelCollection;
     public SaveSystem saveSystem;
+    private string filePath;
 
     private void Start()
     {
-        filePath = $"Assets/Resources/Scripts/Level/levels.json";
+        CopyDefaultProfile();
+
+        // Set the file path to persistentDataPath
+        filePath = Path.Combine(Application.persistentDataPath, "levels.json");
+
         LoadLevels();
 
         Scene currentScene = SceneManager.GetActiveScene();
         if (currentScene.name == "Win_Window")
         {
-            UnlockedNextLevel();
+            UnlockNextLevel();
         }
     }
 
-    // Create a new level or update if it already exists
+    private void CopyDefaultProfile()
+    {
+        string filePath = Path.Combine(Application.persistentDataPath, "levels.json");
+
+        // Check if the file already exists in persistentDataPath
+        if (!File.Exists(filePath))
+        {
+            // If not, copy from StreamingAssets
+            string defaultFilePath = Path.Combine(Application.streamingAssetsPath, "levels.json");
+
+            // On Android, you may need to use UnityWebRequest to access StreamingAssets
+            string jsonData;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            using (WWW www = new WWW(defaultFilePath))
+            {
+                while (!www.isDone) { }
+                jsonData = www.text;
+            }
+#else
+            jsonData = File.ReadAllText(defaultFilePath);
+#endif
+
+            // Write the copied file to persistentDataPath
+            File.WriteAllText(filePath, jsonData);
+            Debug.Log("Default profile copied to: " + filePath);
+        }
+    }
+
+    // Create a new level or update it if it already exists
     public void AddLevel(int levelNumber, bool isLocked, int gridX, int gridY)
     {
         // Check if the level already exists
@@ -63,17 +96,19 @@ public class LevelManager : MonoBehaviour
 
         if (existingLevel != null)
         {
-            // If the level exists, update it
+            // Update the existing level
             UpdateLevel(levelNumber, isLocked, gridX, gridY);
             Debug.Log($"Level {levelNumber} updated.");
         }
         else
         {
+            // If the level collection is null, initialize it
             if (levelCollection == null)
             {
                 levelCollection = new LevelCollection();
             }
-            // If the level doesn't exist, add a new one
+
+            // Add a new level
             Level newLevel = new Level(levelNumber, isLocked, gridX, gridY);
             levelCollection.levelCollection.Add(newLevel);
             SaveLevels();
@@ -81,10 +116,10 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    // Read/Get a specific level by its number
+    // Get a specific level by its number
     public Level GetLevel(int levelNumber)
     {
-        return levelCollection.levelCollection.Find(level => level.levelNumber == levelNumber);
+        return levelCollection?.levelCollection.Find(level => level.levelNumber == levelNumber);
     }
 
     // Update a specific level's information
@@ -98,6 +133,7 @@ public class LevelManager : MonoBehaviour
             levelToUpdate.gridSize.x = gridX;
             levelToUpdate.gridSize.y = gridY;
             SaveLevels();
+            Debug.Log($"Level {levelNumber} updated.");
         }
         else
         {
@@ -114,6 +150,7 @@ public class LevelManager : MonoBehaviour
         {
             levelCollection.levelCollection.Remove(levelToDelete);
             SaveLevels();
+            Debug.Log($"Level {levelNumber} deleted.");
         }
         else
         {
@@ -124,7 +161,16 @@ public class LevelManager : MonoBehaviour
     // Save levels to a JSON file
     private void SaveLevels()
     {
+        if (levelCollection == null)
+        {
+            Debug.LogError("Level collection is null! Cannot save.");
+            return;
+        }
+
+        // Convert the level collection to JSON format
         string json = JsonUtility.ToJson(levelCollection, true);
+
+        // Write the JSON data to the file
         File.WriteAllText(filePath, json);
         Debug.Log("Levels saved to: " + filePath);
     }
@@ -134,6 +180,7 @@ public class LevelManager : MonoBehaviour
     {
         if (File.Exists(filePath))
         {
+            // Read the JSON data from the file
             string json = File.ReadAllText(filePath);
             levelCollection = JsonUtility.FromJson<LevelCollection>(json);
             Debug.Log("Levels loaded from file.");
@@ -148,12 +195,23 @@ public class LevelManager : MonoBehaviour
     // Get all levels
     public List<Level> GetAllLevels()
     {
-        return levelCollection.levelCollection;
+        return levelCollection?.levelCollection ?? new List<Level>();
     }
 
-    public void UnlockedNextLevel()
+    // Unlock the next level after winning
+    public void UnlockNextLevel()
     {
-        levelCollection.levelCollection[saveSystem.LoadLevelIndex() + 1].isLocked = false;
-        SaveLevels();
+        int currentLevelIndex = saveSystem.LoadLevelIndex();
+
+        if (currentLevelIndex + 1 < levelCollection.levelCollection.Count)
+        {
+            levelCollection.levelCollection[currentLevelIndex + 1].isLocked = false;
+            SaveLevels();
+            Debug.Log("Next level unlocked.");
+        }
+        else
+        {
+            Debug.LogWarning("No more levels to unlock.");
+        }
     }
 }
