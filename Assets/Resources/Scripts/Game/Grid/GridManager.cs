@@ -126,6 +126,9 @@ public class GridManager : MonoBehaviour
                 // Get the corresponding color index for the current shape square
                 int colorIndex = currentSelectedShape.colorsIndex[i];
 
+                // Clear image grid
+                gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = null;
+
                 // Assign the sprite to the grid square based on the colorIndex
                 gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = currentSelectedShape.sprites[colorIndex];
             }
