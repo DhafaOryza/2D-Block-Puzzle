@@ -51,7 +51,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   squareShepaImage: {fileID: 2868654989735246536, guid: 444fc2c354210fb47875787113a67b6c, type: 3}
   activeSquareCount: 0
-  currentShapeData: {fileID: 11400000, guid: 1a983646d1b8373468c4baaebf760b3c, type: 2}
+  currentShapeData: {fileID: 11400000, guid: ce310dc3392d79c4386d6c0470c3e92c, type: 2}
   currentShape: []
   startPosition: {x: 0, y: 0, z: 0}
   shapeDragable: 1
@@ -78,3 +78,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dragScale: {x: 0.8, y: 0.8, z: 0.8}
   isPlaced: 0
+  shape: {fileID: 5090439890334680768}

@@ -113,6 +113,11 @@ public class Shape : MonoBehaviour
 
     public void RequestNewShape(ShapeData shapeData)
     {
+        rectTransform.rotation = Quaternion.Euler(0, 0, 0);
+        foreach (var shapeComponent in currentShape)
+        {
+            shapeComponent.GetComponent<RectTransform>().rotation = Quaternion.Euler(0, 0, 0);
+        }
         rectTransform.localPosition = startPosition;
         colorsIndex = new List<int>();
         CreateShape(shapeData);

@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12f3b641ee6d4a14e861a8f94c54b3fe, type: 3}
-  m_Name: Shape6
+  m_Name: I_Shape
   m_EditorClassIdentifier: 
-  columns: 2
-  rows: 2
+  columns: 1
+  rows: 3
   board:
-  - column: 0101
-  - column: 0101
+  - column: 01
+  - column: 01
+  - column: 01

@@ -133,6 +133,8 @@ public class GridManager : MonoBehaviour
                 gridSquareList[squareIndex].GetComponent<GridSquare>().activeImage.sprite = currentSelectedShape.sprites[colorIndex];
             }
 
+            currentSelectedShape.colorsIndex.Clear();
+
             currentSelectedShape.shapeActive = false;
 
             var shapeDeactive = 0;

@@ -1574,7 +1574,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028068978}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -17280}
+  m_LocalPosition: {x: 0, y: 0, z: -17279.998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1582,7 +1582,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 192.00002, y: -57.600037}
+  m_AnchoredPosition: {x: 192.00003, y: -57.600098}
   m_SizeDelta: {x: 145.11, y: 84.34}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1028068980
@@ -1890,7 +1890,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120624103}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -17280}
+  m_LocalPosition: {x: 0, y: 0, z: -17279.998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1898,7 +1898,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 453.12}
+  m_AnchoredPosition: {x: 0, y: 453.1199}
   m_SizeDelta: {x: 196.4, y: 73.44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1120624105
@@ -1985,7 +1985,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1135121519}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -17280}
+  m_LocalPosition: {x: 0, y: 0, z: -17279.998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2256,7 +2256,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 328.32}
+  m_AnchoredPosition: {x: 0, y: 328.31995}
   m_SizeDelta: {x: 886.15, y: 1269.09}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1241613843
@@ -2469,15 +2469,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shapeDatas:
-  - {fileID: 11400000, guid: ce310dc3392d79c4386d6c0470c3e92c, type: 2}
-  - {fileID: 11400000, guid: c60960bb185f394438a06c7f2fe6809b, type: 2}
-  - {fileID: 11400000, guid: 68bf8464adc4f4a4587351dbe09a6937, type: 2}
-  - {fileID: 11400000, guid: d163cd51cc9fa87438fedde13a67aa3b, type: 2}
-  - {fileID: 11400000, guid: 1a983646d1b8373468c4baaebf760b3c, type: 2}
-  - {fileID: 11400000, guid: f821b73f7f01faa409f43a9647abf877, type: 2}
-  - {fileID: 11400000, guid: 5eae65a87f1c9a24ead71eb2a80aa81c, type: 2}
   - {fileID: 11400000, guid: ea822397f7ad9b943bca1ce65cd9cf54, type: 2}
-  - {fileID: 11400000, guid: e6d0a48afc961c242a93f1a05d37f860, type: 2}
+  - {fileID: 11400000, guid: ce310dc3392d79c4386d6c0470c3e92c, type: 2}
+  - {fileID: 11400000, guid: f821b73f7f01faa409f43a9647abf877, type: 2}
+  - {fileID: 11400000, guid: 1a983646d1b8373468c4baaebf760b3c, type: 2}
+  - {fileID: 11400000, guid: 0780d22e81f5f92438fddb9509b5aa85, type: 2}
   shapes:
   - {fileID: 1658858218}
   - {fileID: 498058038}
