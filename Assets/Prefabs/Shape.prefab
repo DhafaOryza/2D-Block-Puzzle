@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4317639204854818055}
   - component: {fileID: 5090439890334680768}
   - component: {fileID: -763536846930585308}
+  - component: {fileID: 5921436860945573473}
   m_Layer: 5
   m_Name: Shape
   m_TagString: Untagged
@@ -27,7 +28,7 @@ RectTransform:
   m_GameObject: {fileID: 8494441212712665409}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -57,12 +58,12 @@ MonoBehaviour:
   shapeDragable: 1
   shapeActive: 1
   sprites:
-  - {fileID: 21300000, guid: 4d22b4881cdf5ed46b02f53c9868aba3, type: 3}
-  - {fileID: 21300000, guid: 93b55a7361b44a3428d5b795324f6860, type: 3}
-  - {fileID: 21300000, guid: e60b0b06b0b6e05439b4eaab3c9473c5, type: 3}
-  - {fileID: 21300000, guid: 6955d893503be95428efc825d3997553, type: 3}
-  - {fileID: 21300000, guid: b3e7e31c8adf35544a80a0a7078a48ea, type: 3}
-  - {fileID: 21300000, guid: c3e9bc6ab8758d94f8891f94047009d0, type: 3}
+  - {fileID: 21300000, guid: f152d0a59901e314f9564d84c779e28d, type: 3}
+  - {fileID: 21300000, guid: 3f2fc9373d6694c49bb721af14fb3111, type: 3}
+  - {fileID: 21300000, guid: 32cae31defca86b4e8d652bafe5f5c33, type: 3}
+  - {fileID: 21300000, guid: 24d4387bf922210499c181d91ec820fe, type: 3}
+  - {fileID: 21300000, guid: be1fce7376be4cd43b531590c126bd2f, type: 3}
+  - {fileID: 21300000, guid: e240e4a5f282b32479c6dc07bea2a0b7, type: 3}
   colorsIndex: 
 --- !u!114 &-763536846930585308
 MonoBehaviour:
@@ -76,6 +77,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d0369658ed11ef4483c75ab7ef9a19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dragScale: {x: 0.8, y: 0.8, z: 0.8}
+  dragScale: {x: 1, y: 1, z: 1}
   isPlaced: 0
   shape: {fileID: 5090439890334680768}
+--- !u!114 &5921436860945573473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8494441212712665409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4eec9a0fbca454aaa415dd0d087726, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mobileButton: {fileID: 0}
+  dragDrop: {fileID: -763536846930585308}

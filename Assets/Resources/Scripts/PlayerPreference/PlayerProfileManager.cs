@@ -23,7 +23,7 @@ public class PlayerProfileManager : MonoBehaviour
 {
     public Player profile;
     public Text namePlayerText;
-    public Text currency;
+    // public Text currency;
     public Text highScore;
     public ScoreManager scoreManager;
 
@@ -33,12 +33,12 @@ public class PlayerProfileManager : MonoBehaviour
         CopyDefaultProfile();
 
         Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.name == "Menu_Window")
+        if (currentScene.name == "Menu_Window" || currentScene.name == "Main_Menu")
         {
             profile = LoadProfile();
             namePlayerText.text = profile.playerName;
-            currency.text = profile.currency.ToString();
-            highScore.text = "High Score : " + profile.highScore.ToString();
+            // currency.text = profile.currency.ToString();
+            highScore.text = profile.highScore.ToString();
         }
     }
 

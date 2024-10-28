@@ -2,6 +2,7 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class GridSize
@@ -42,6 +43,7 @@ public class LevelManager : MonoBehaviour
     public LevelCollection levelCollection;
     public SaveSystem saveSystem;
     private string filePath;
+    public Text levelText;
 
     private void Start()
     {
@@ -53,7 +55,11 @@ public class LevelManager : MonoBehaviour
         LoadLevels();
 
         Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.name == "Win_Window")
+        if (currentScene.name == "Game_Window")
+        {
+            levelText.text = levelCollection.levelCollection[saveSystem.LoadLevelIndex()].levelNumber.ToString();
+        }
+        else if (currentScene.name == "Win_Window" || currentScene.name == "Finish_Window")
         {
             UnlockNextLevel();
         }

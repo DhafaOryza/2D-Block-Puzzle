@@ -113,6 +113,7 @@ public class Shape : MonoBehaviour
 
     public void RequestNewShape(ShapeData shapeData)
     {
+        this.GetComponent<RotateButton>().mobileButton.SetActive(true);
         rectTransform.rotation = Quaternion.Euler(0, 0, 0);
         foreach (var shapeComponent in currentShape)
         {

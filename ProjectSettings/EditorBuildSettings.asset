@@ -6,15 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Loading_Window.unity
-    guid: 682c81789cde5614cae6d9f9fbfe7521
+    path: Assets/Asset V2/000 Scene/Loading_Window.unity
+    guid: 264894f730c24a843ae6dce113b23c85
   - enabled: 1
-    path: Assets/Scenes/Menu_Window.unity
-    guid: ed3af71749acfd844a2afc4eacbc84b0
+    path: Assets/Asset V2/000 Scene/Main_Menu.unity
+    guid: 84d73ef44ea5bc4488993209d92e9ca6
   - enabled: 1
-    path: Assets/Scenes/Game_Window.unity
-    guid: dd2fde3a77409aa40a7fcd3d02b55ed1
+    path: Assets/Asset V2/000 Scene/Game_Window.unity
+    guid: 9caf408e80819e14aa19f38400fe4fd4
   - enabled: 1
-    path: Assets/Scenes/Win_Window.unity
-    guid: ce7d77039804c1e4cb84eb76f8e4c0b7
+    path: Assets/Asset V2/000 Scene/Finish_Window.unity
+    guid: dd09bfc3d901da84eac86168273270bd
   m_configObjects: {}

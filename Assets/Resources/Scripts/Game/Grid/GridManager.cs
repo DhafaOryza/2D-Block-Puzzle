@@ -34,7 +34,7 @@ public class GridManager : MonoBehaviour
             Debug.Log("LevelManager.cs not found!");
         }
 
-        lineIndicator = GetComponent<LineIndicator>();
+        lineIndicator = this.GetComponent<LineIndicator>();
         if (lineIndicator == null)
         {
             Debug.LogError("There's no LineIndicator component's in this gameObject");
@@ -142,6 +142,7 @@ public class GridManager : MonoBehaviour
             {
                 if (!shape.shapeActive)
                 {
+                    shape.GetComponent<RotateButton>().mobileButton.SetActive(false);
                     shapeDeactive++;
                 }
             }

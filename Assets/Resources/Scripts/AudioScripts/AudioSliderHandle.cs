@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class AudioSliderHandle : MonoBehaviour
@@ -13,11 +14,16 @@ public class AudioSliderHandle : MonoBehaviour
 
     void Start()
     {
-        musicSlider.value = audioSaveSystem.audioSettings.music ? 1 : 0;
-        sfxSlider.value = audioSaveSystem.audioSettings.sfx ? 1 : 0;
+        Scene currentScene = SceneManager.GetActiveScene();
+        if (currentScene.name != "Finish_Window")
+        {
+            musicSlider.value = audioSaveSystem.audioSettings.music ? 1 : 0;
+            sfxSlider.value = audioSaveSystem.audioSettings.sfx ? 1 : 0;
 
-        musicSlider.onValueChanged.AddListener(delegate { OnMusicSliderChanged(); });
-        sfxSlider.onValueChanged.AddListener(delegate { onSfxSliderChanged(); });
+            musicSlider.onValueChanged.AddListener(delegate { OnMusicSliderChanged(); });
+            sfxSlider.onValueChanged.AddListener(delegate { onSfxSliderChanged(); });
+        }
+
 
     }
 

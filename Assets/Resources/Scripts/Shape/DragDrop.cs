@@ -60,7 +60,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
         // Debug.Log("OnPointerDown");
     }
 
-    private void RotateShape()
+    public void RotateShape()
     {
         // Rotate the shape by 90 degrees
         rectTransform.Rotate(0, 0, -90);

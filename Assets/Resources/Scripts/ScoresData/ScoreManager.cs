@@ -36,7 +36,7 @@ public class ScoreManager : MonoBehaviour
         {
             ResetScore();
         }
-        else if (currentScene.name == "Win_Window")
+        else if (currentScene.name == "Win_Window" || currentScene.name == "Finish_Window")
         {
             scoreText.text = totalScores.currentScores.ToString();
         }
