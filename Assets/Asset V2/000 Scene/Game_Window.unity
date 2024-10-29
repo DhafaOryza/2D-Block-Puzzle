@@ -4892,6 +4892,7 @@ MonoBehaviour:
   unityGridSize: 100
   gridSquare: {fileID: 6434406852602188953, guid: c8a6e50805e8d8b42bbd48351585bac2, type: 3}
   particleSystem: {fileID: 2155070651257679272, guid: f733d2b6e61455245841041644f7d188, type: 3}
+  smokeAnimation: {fileID: 5144076793474639156, guid: 698cb09b213ded34696de956ad8a67ef, type: 3}
 --- !u!114 &2088125097
 MonoBehaviour:
   m_ObjectHideFlags: 0
