@@ -8,16 +8,16 @@ public class RotateButton : MonoBehaviour
 
     void Start()
     {
-        Button button = mobileButton.GetComponent<Button>();
-        button.onClick.AddListener(RotateButtonShape);
-        // if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
-        // {
-        //     mobileButton.SetActive(true);
-        // }
-        // else
-        // {
-        //     mobileButton.SetActive(false);
-        // }
+        if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+        {
+            mobileButton.SetActive(true);
+            Button button = mobileButton.GetComponent<Button>();
+            button.onClick.AddListener(RotateButtonShape);
+        }
+        else
+        {
+            mobileButton.SetActive(false);
+        }
     }
 
     public void RotateButtonShape()
