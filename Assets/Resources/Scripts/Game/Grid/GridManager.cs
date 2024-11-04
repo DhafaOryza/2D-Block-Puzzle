@@ -270,12 +270,14 @@ public class GridManager : MonoBehaviour
 
             // Deactivate the Square Collider
             matchedSquare.ClearOccupied();
+
+            Vector2 matchedPosition = matchedSquare.transform.position;
+            Instantiate(smokeAnimation, matchedPosition, Quaternion.identity);
         }
 
         // Instantiate the particle system at the center of the matched blocks
         averagePosition /= matchSize;
         Instantiate(particleSystem, averagePosition, Quaternion.identity);
-        Instantiate(smokeAnimation, averagePosition, Quaternion.identity);
 
         // Trigger the AddScores event with the total score
         ComboManager.instance.AddMatch(matchSize);

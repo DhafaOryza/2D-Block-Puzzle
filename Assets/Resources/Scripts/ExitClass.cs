@@ -3,11 +3,6 @@ using UnityEngine;
 
 public class ExitClass : MonoBehaviour
 {
-    void Start()
-    {
-        DontDestroyOnLoad(this);
-    }
-
     void Update()
     {
         Scene currentScene = SceneManager.GetActiveScene();
