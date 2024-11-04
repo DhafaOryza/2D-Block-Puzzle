@@ -20,7 +20,7 @@ public class Countdown : MonoBehaviour
             if (timer < 1)
             {
                 scoreManager.SaveTotalScore();
-                SceneManager.LoadSceneAsync(winScene);
+                SceneManager.LoadScene(winScene);
             }
         }
         else
