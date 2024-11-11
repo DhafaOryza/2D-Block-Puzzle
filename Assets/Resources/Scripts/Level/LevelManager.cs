@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 
 [System.Serializable]
 public class GridSize
@@ -23,12 +24,16 @@ public class Level
     public int levelNumber;
     public bool isLocked;
     public GridSize gridSize;
+    public int targetPoint;
+    public int star;
 
-    public Level(int levelNumber, bool isLocked, int gridX, int gridY)
+    public Level(int levelNumber, bool isLocked, int gridX, int gridY, int targetPoint, int star)
     {
         this.levelNumber = levelNumber;
         this.isLocked = isLocked;
         this.gridSize = new GridSize(gridX, gridY);
+        this.targetPoint = targetPoint;
+        this.star = star;
     }
 }
 
@@ -41,9 +46,11 @@ public class LevelCollection
 public class LevelManager : MonoBehaviour
 {
     public LevelCollection levelCollection;
+    public ScoreManager scoreManager;
     public SaveSystem saveSystem;
     private string filePath;
     public Text levelText;
+    public Button nextButton;
 
     private void Start()
     {
@@ -92,10 +99,48 @@ public class LevelManager : MonoBehaviour
             File.WriteAllText(filePath, jsonData);
             Debug.Log("Default profile copied to: " + filePath);
         }
+        else
+        {
+            StartCoroutine(UpdateLocalData());
+        }
+
+        IEnumerator UpdateLocalData()
+        {
+            yield return new WaitForEndOfFrame();
+
+            string jsonData = File.ReadAllText(filePath);
+            LevelCollection data = JsonUtility.FromJson<LevelCollection>(jsonData);
+
+            string jsonDefaultData = File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "levels.json"));
+            LevelCollection defaultData = JsonUtility.FromJson<LevelCollection>(jsonDefaultData);
+
+            foreach (var localData in data.levelCollection)
+            {
+                foreach (var streamingData in defaultData.levelCollection)
+                {
+                    if (localData.gridSize != streamingData.gridSize)
+                    {
+                        LoadLevels();
+
+                        foreach (var level in levelCollection.levelCollection)
+                        {
+                            level.gridSize = streamingData.gridSize;
+                            SaveLevels();
+
+                            yield return null;
+                        }
+                    }
+                    else if (localData.gridSize == streamingData.gridSize)
+                    {
+                        Debug.Log("The data is updated");
+                    }
+                }
+            }
+        }
     }
 
     // Create a new level or update it if it already exists
-    public void AddLevel(int levelNumber, bool isLocked, int gridX, int gridY)
+    public void AddLevel(int levelNumber, bool isLocked, int gridX, int gridY, int targetPoint, int star)
     {
         // Check if the level already exists
         Level existingLevel = GetLevel(levelNumber);
@@ -115,7 +160,7 @@ public class LevelManager : MonoBehaviour
             }
 
             // Add a new level
-            Level newLevel = new Level(levelNumber, isLocked, gridX, gridY);
+            Level newLevel = new Level(levelNumber, isLocked, gridX, gridY, targetPoint, star);
             levelCollection.levelCollection.Add(newLevel);
             SaveLevels();
             Debug.Log($"Level {levelNumber} added.");
@@ -207,17 +252,53 @@ public class LevelManager : MonoBehaviour
     // Unlock the next level after winning
     public void UnlockNextLevel()
     {
+        StartCoroutine(CheckTargetPointReached());
+    }
+
+    IEnumerator CheckTargetPointReached()
+    {
+        yield return new WaitForEndOfFrame();
+
         int currentLevelIndex = saveSystem.LoadLevelIndex();
 
-        if (currentLevelIndex + 1 < levelCollection.levelCollection.Count)
+        if (currentLevelIndex < 0 || currentLevelIndex >= levelCollection.levelCollection.Count)
         {
-            levelCollection.levelCollection[currentLevelIndex + 1].isLocked = false;
-            SaveLevels();
-            Debug.Log("Next level unlocked.");
+            Debug.LogError($"Invalid level index: {currentLevelIndex}. Ensure it’s within range.");
+            yield break;
         }
-        else
+
+        int targetPoint = levelCollection.levelCollection[currentLevelIndex].targetPoint;
+
+        // Keep checking until we reach the target
+        while (scoreManager.totalScores.currentScores < targetPoint)
         {
-            Debug.LogWarning("No more levels to unlock.");
+            int currentScores = scoreManager.totalScores.currentScores;
+            Debug.Log($"Current Level Index: {currentLevelIndex}, Target Point: {targetPoint}, Current Scores: {currentScores}");
+
+            nextButton.gameObject.SetActive(false);
+
+            // Wait a frame before checking again
+            yield return null;
+        }
+
+        // When the target point is reached, update the level information
+        Debug.Log("Target reached! Updating level progress...");
+        levelCollection.levelCollection[currentLevelIndex].star = 3;
+
+        if (levelCollection.levelCollection[currentLevelIndex].star == 3)
+        {
+            if (currentLevelIndex + 1 < levelCollection.levelCollection.Count)
+            {
+                levelCollection.levelCollection[currentLevelIndex + 1].isLocked = false;
+                nextButton.gameObject.SetActive(true);
+                SaveLevels();
+                Debug.Log("Next level unlocked.");
+            }
+            else
+            {
+                nextButton.gameObject.SetActive(false);
+                Debug.LogWarning("No more levels to unlock.");
+            }
         }
     }
 }

@@ -570,8 +570,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelCollection:
     levelCollection: []
+  scoreManager: {fileID: 2063619245}
   saveSystem: {fileID: 1790310721}
   levelText: {fileID: 0}
+  nextButton: {fileID: 651230249}
 --- !u!1 &420813944
 GameObject:
   m_ObjectHideFlags: 0
@@ -829,7 +831,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 4.050049, y: 322.47}
+  m_AnchoredPosition: {x: 4.050049, y: 322.46997}
   m_SizeDelta: {x: -351.9, y: 268.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &458204346

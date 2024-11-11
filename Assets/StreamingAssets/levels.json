@@ -6,7 +6,9 @@
             "gridSize": {
                 "x": 9,
                 "y": 9
-            }
+            },
+            "targetPoint": 300,
+            "star": 0
         },
         {
             "levelNumber": 2,
@@ -14,39 +16,49 @@
             "gridSize": {
                 "x": 9,
                 "y": 9
-            }
+            },
+            "targetPoint": 300,
+            "star": 0
         },
         {
             "levelNumber": 3,
             "isLocked": true,
             "gridSize": {
-                "x": 7,
-                "y": 7
-            }
+                "x": 9,
+                "y": 9
+            },
+            "targetPoint": 500,
+            "star": 0
         },
         {
             "levelNumber": 4,
             "isLocked": true,
             "gridSize": {
-                "x": 7,
-                "y": 7
-            }
+                "x": 9,
+                "y": 9
+            },
+            "targetPoint": 700,
+            "star": 0
         },
         {
             "levelNumber": 5,
             "isLocked": true,
             "gridSize": {
-                "x": 5,
-                "y": 5
-            }
+                "x": 9,
+                "y": 9
+            },
+            "targetPoint": 800,
+            "star": 0
         },
         {
             "levelNumber": 6,
             "isLocked": true,
             "gridSize": {
-                "x": 5,
-                "y": 5
-            }
+                "x": 9,
+                "y": 9
+            },
+            "targetPoint": 1000,
+            "star": 0
         }
     ]
 }
