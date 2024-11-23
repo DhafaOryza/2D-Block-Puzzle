@@ -1,32 +1,36 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class Countdown : MonoBehaviour
 {
     public Text text;
     public float timer;
-    public string winScene;
     public ScoreManager scoreManager;
+    public string nextScene;
 
-    void Update()
+    void Start()
     {
-        if (timer > 0)
+        StartCoroutine(Timer());
+    }
+
+    IEnumerator Timer()
+    {
+        yield return new WaitForEndOfFrame();
+
+        while (timer > 0)
         {
             timer -= Time.deltaTime;
-            text.text = MathF.Floor(timer).ToString();
+            text.text = Mathf.Floor(timer).ToString();
 
-            if (timer < 1)
-            {
-                scoreManager.SaveTotalScore();
-                SceneManager.LoadScene(winScene);
-            }
+            TotalTime.Instance.time = timer;
+            yield return null;
         }
-        else
-        {
-            Debug.Log("You Lose");
-        }
+
+        scoreManager.SaveTotalScore();
+        AdsManager.Instance.interstitialAds.ShowInterstitialAd();
+        AdsManager.Instance.interstitialAds.nextScene = this.nextScene;
+        Debug.Log("Times Up, watch the ad");
     }
 
 }

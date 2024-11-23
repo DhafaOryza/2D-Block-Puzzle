@@ -6,10 +6,12 @@ public class ProcessBar : MonoBehaviour
 {
     public LevelManager levelManager;
     public SaveSystem saveSystem;
+    public ScoreManager scoreManager;
 
     public Text scoreText;
     public Text processText;
     public Image processFill;
+    public string nextScene;
 
     void Start()
     {
@@ -62,6 +64,14 @@ public class ProcessBar : MonoBehaviour
 
         // Ensure the progress bar fills completely when the target is reached
         processFill.fillAmount = 1f;
+        LoadIfTargetReached();
         Debug.Log("Target reached! Progress bar filled.");
+    }
+
+    private void LoadIfTargetReached()
+    {
+        scoreManager.SaveTotalScore();
+        AdsManager.Instance.interstitialAds.ShowInterstitialAd();
+        AdsManager.Instance.interstitialAds.nextScene = this.nextScene;
     }
 }
