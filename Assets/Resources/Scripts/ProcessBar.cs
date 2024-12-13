@@ -4,14 +4,16 @@ using System.Collections;
 
 public class ProcessBar : MonoBehaviour
 {
-    public LevelManager levelManager;
+    [Header("Game Class")]
     public SaveSystem saveSystem;
     public ScoreManager scoreManager;
+    public Scores scores;
 
-    public Text scoreText;
+    [Header("Game Object")]
     public Text processText;
+    public Text scoreText;
     public Image processFill;
-    public string nextScene;
+    public int indexScene;
 
     void Start()
     {
@@ -23,15 +25,15 @@ public class ProcessBar : MonoBehaviour
         yield return new WaitForEndOfFrame();
 
         int levelIndex = saveSystem.LoadLevelIndex();
-        if (levelIndex >= 0 && levelIndex < levelManager.levelCollection.levelCollection.Count)
+        if (levelIndex >= 0 && levelIndex < LevelManager.Instance.GetLevelListByIndex(IndexLevelCollection.Instance.levelIndexCollection).Count)
         {
-            int targetPoint = levelManager.levelCollection.levelCollection[levelIndex].targetPoint;
+            int targetPoint = LevelManager.Instance.GetLevelListByIndex(IndexLevelCollection.Instance.levelIndexCollection)[levelIndex].targetPoint;
             processText.text = targetPoint.ToString();
             StartCoroutine(UpdateProgressBar(targetPoint));
         }
         else
         {
-            Debug.LogError($"Level index {levelIndex} is out of range. Ensure that it is between 0 and {levelManager.levelCollection.levelCollection.Count - 1}.");
+            Debug.LogError($"Level index {levelIndex} is out of range. Ensure that it is between 0 and {LevelManager.Instance.GetLevelListByIndex(IndexLevelCollection.Instance.levelIndexCollection).Count - 1}.");
         }
     }
 
@@ -45,18 +47,20 @@ public class ProcessBar : MonoBehaviour
             processFill.fillAmount = 1f;
             yield break;
         }
-
         // Continuously update until we reach or exceed the target
-        while (int.Parse(scoreText.text) < targetPoint)
+        while (scores.currentScore < targetPoint)
         {
-            // Debug log to track score progress
-            Debug.Log($"Current Score: {scoreText.text}, Target Score: {targetPoint}");
-
             // Calculate the progress as a fraction of the target
-            float processValue = Mathf.Clamp01(float.Parse(scoreText.text) / targetPoint);
+            float processValue = Mathf.Clamp01(float.Parse(scores.currentScore.ToString()) / targetPoint);
 
             // Update the fill amount
             processFill.fillAmount = processValue;
+
+            // Update the score text
+            scoreText.text = $"{scores.currentScore}";
+
+            // Update the text position
+            UpdateTextPosition(processValue);
 
             // Wait until the next frame before continuing the loop
             yield return null;
@@ -71,7 +75,27 @@ public class ProcessBar : MonoBehaviour
     private void LoadIfTargetReached()
     {
         scoreManager.SaveTotalScore();
+        Time.timeScale = 0f;
         AdsManager.Instance.interstitialAds.ShowInterstitialAd();
-        AdsManager.Instance.interstitialAds.nextScene = this.nextScene;
+        AdsManager.Instance.interstitialAds.IndexScene = this.indexScene;
     }
+
+    private void UpdateTextPosition(float fillAmount)
+    {
+        // Get the progress bar's RectTransform
+        RectTransform progressBarRect = processFill.GetComponent<RectTransform>();
+
+        // Get the text's RectTransform
+        RectTransform textRect = scoreText.GetComponent<RectTransform>();
+
+        // Calculate the new position of the text based on the fill amount
+        Vector2 newPosition = new Vector2(
+            Mathf.Lerp(progressBarRect.rect.xMin, progressBarRect.rect.xMax, fillAmount),
+            textRect.anchoredPosition.y // Keep the same Y position
+        );
+
+        // Set the new anchored position of the text
+        textRect.anchoredPosition = newPosition;
+    }
+
 }

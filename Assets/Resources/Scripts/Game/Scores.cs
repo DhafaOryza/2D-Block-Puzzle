@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Scores : MonoBehaviour
 {
-    public Text scoreText;
+    // public Text scoreText;
     public int currentScore;
 
     void Start()
@@ -30,6 +29,6 @@ public class Scores : MonoBehaviour
 
     private void UpdateScoreText()
     {
-        scoreText.text = currentScore.ToString();
+        // scoreText.text = currentScore.ToString();
     }
 }

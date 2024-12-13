@@ -3,8 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class LoadAsync : MonoBehaviour
 {
-    public void TaskOnClick(string nameScene)
+    public void TaskOnClick(int indexScene)
     {
-        SceneManager.LoadSceneAsync(nameScene);
+        SceneManager.LoadSceneAsync(indexScene);
     }
 }

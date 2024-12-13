@@ -9,6 +9,6 @@ public class TotalTimeHandle : MonoBehaviour
     {
         int totalTime = Mathf.FloorToInt(TotalTime.Instance.CallculateProgressTime());
 
-        totalTimeText.text = "Time: " + totalTime.ToString();
+        totalTimeText.text = $"{totalTime} Second";
     }
 }

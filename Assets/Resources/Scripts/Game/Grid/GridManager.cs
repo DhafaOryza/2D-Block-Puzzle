@@ -6,8 +6,8 @@ using UnityEngine.UI;
 public class GridManager : MonoBehaviour
 {
     public ShapeStorage shapeStorage;
-    public LevelManager LevelManager;
     public SaveSystem saveSystem;
+    public PopSoundSfx popSoundSfx;
     [SerializeField] Vector2Int gridSize;
     [SerializeField] private int unityGridSize;
     public GameObject gridSquare;
@@ -22,8 +22,8 @@ public class GridManager : MonoBehaviour
 
     void Start()
     {
-        int gridX = LevelManager.levelCollection.levelCollection[saveSystem.LoadLevelIndex()].gridSize.x;
-        int gridY = LevelManager.levelCollection.levelCollection[saveSystem.LoadLevelIndex()].gridSize.y;
+        int gridX = LevelManager.Instance.GetLevelListByIndex(IndexLevelCollection.Instance.levelIndexCollection)[saveSystem.LoadLevelIndex()].gridSize.x;
+        int gridY = LevelManager.Instance.GetLevelListByIndex(IndexLevelCollection.Instance.levelIndexCollection)[saveSystem.LoadLevelIndex()].gridSize.y;
 
         if (gridX != 0 && gridY != 0)
         {
@@ -32,14 +32,10 @@ public class GridManager : MonoBehaviour
         else
         {
             gridSize = new Vector2Int(9, 9);
-            Debug.Log("LevelManager.cs not found!");
         }
 
         lineIndicator = this.GetComponent<LineIndicator>();
-        if (lineIndicator == null)
-        {
-            Debug.LogError("There's no LineIndicator component's in this gameObject");
-        }
+        if (lineIndicator == null) { }
         SpawnGridSquares();
     }
 
@@ -144,6 +140,7 @@ public class GridManager : MonoBehaviour
                 if (!shape.shapeActive)
                 {
                     shape.GetComponent<RotateButton>().mobileButton.SetActive(false);
+                    popSoundSfx.PlayRandomFromUsedSound();
                     shapeDeactive++;
                 }
             }
@@ -278,6 +275,7 @@ public class GridManager : MonoBehaviour
         // Instantiate the particle system at the center of the matched blocks
         averagePosition /= matchSize;
         Instantiate(particleSystem, averagePosition, Quaternion.identity);
+        StartCoroutine(PlaySoundsWithDelay(matchedBlocks.Count));
 
         // Trigger the AddScores event with the total score
         ComboManager.instance.AddMatch(matchSize);
@@ -306,5 +304,14 @@ public class GridManager : MonoBehaviour
 
         // Optionally, you can return to the idle state here if needed
         // animator.SetTrigger("Idle"); // If necessary, trigger the idle state explicitly
+    }
+
+    private IEnumerator PlaySoundsWithDelay(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            popSoundSfx.PlayRandomFromUsedSound();
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 }

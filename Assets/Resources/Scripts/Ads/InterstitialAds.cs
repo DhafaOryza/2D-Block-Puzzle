@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class InterstitialAds : MonoBehaviour
 {
-    [HideInInspector] public string nextScene;
+    [HideInInspector] public int IndexScene;
 
     // These ad units are configured to always serve test ads.
 #if UNITY_ANDROID
@@ -99,14 +99,14 @@ public class InterstitialAds : MonoBehaviour
         interstitialAd.OnAdFullScreenContentClosed += () =>
         {
             Debug.Log("Interstitial ad full screen content closed.");
-            LoadNextSceneAfterAds(nextScene);
+            LoadNextSceneAfterAds(IndexScene);
         };
         // Raised when the ad failed to open full screen content.
         interstitialAd.OnAdFullScreenContentFailed += (AdError error) =>
         {
             Debug.LogError("Interstitial ad failed to open full screen content " +
                            "with error : " + error);
-            LoadNextSceneAfterAds(nextScene);
+            LoadNextSceneAfterAds(IndexScene);
         };
     }
 
@@ -131,8 +131,9 @@ public class InterstitialAds : MonoBehaviour
         };
     }
 
-    private void LoadNextSceneAfterAds(string nameScene)
+    private void LoadNextSceneAfterAds(int indexScene)
     {
-        SceneManager.LoadScene(nameScene);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(indexScene);
     }
 }

@@ -5,9 +5,9 @@ using System.Collections;
 public class Countdown : MonoBehaviour
 {
     public Text text;
-    public float timer;
+    public float[] timer;
     public ScoreManager scoreManager;
-    public string nextScene;
+    public int indexScene;
 
     void Start()
     {
@@ -18,19 +18,18 @@ public class Countdown : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
 
-        while (timer > 0)
+        while (timer[IndexLevelCollection.Instance.levelIndexCollection] > 0)
         {
-            timer -= Time.deltaTime;
-            text.text = Mathf.Floor(timer).ToString();
+            timer[IndexLevelCollection.Instance.levelIndexCollection] -= Time.deltaTime;
+            text.text = Mathf.Floor(timer[IndexLevelCollection.Instance.levelIndexCollection]).ToString();
 
-            TotalTime.Instance.time = timer;
+            TotalTime.Instance.time = timer[IndexLevelCollection.Instance.levelIndexCollection];
             yield return null;
         }
 
         scoreManager.SaveTotalScore();
         AdsManager.Instance.interstitialAds.ShowInterstitialAd();
-        AdsManager.Instance.interstitialAds.nextScene = this.nextScene;
-        Debug.Log("Times Up, watch the ad");
+        AdsManager.Instance.interstitialAds.IndexScene = this.indexScene;
     }
 
 }

@@ -21,10 +21,10 @@ public class Player
 
 public class PlayerProfileManager : MonoBehaviour
 {
+    [Header("Build Index: 1")]
     public Player profile;
     public Text namePlayerText;
-    // public Text currency;
-    public Text highScore;
+    [Header("Build Index: 4 || 5")]
     public ScoreManager scoreManager;
 
     void Start()
@@ -32,14 +32,8 @@ public class PlayerProfileManager : MonoBehaviour
         // Copy the default profile if it doesn't exist in persistentDataPath
         CopyDefaultProfile();
 
-        Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.name == "Menu_Window" || currentScene.name == "Main_Menu")
-        {
-            profile = LoadProfile();
-            namePlayerText.text = profile.playerName;
-            // currency.text = profile.currency.ToString();
-            highScore.text = profile.highScore.ToString();
-        }
+        profile = LoadProfile();
+        namePlayerText.text = profile.playerName;
     }
 
     // This method checks if Player.json exists in persistentDataPath. If not, copy from StreamingAssets.
@@ -68,7 +62,6 @@ public class PlayerProfileManager : MonoBehaviour
 
             // Write the copied file to persistentDataPath
             File.WriteAllText(filePath, jsonData);
-            Debug.Log("Default profile copied to: " + filePath);
         }
     }
 
@@ -94,12 +87,8 @@ public class PlayerProfileManager : MonoBehaviour
             string json = JsonUtility.ToJson(profile, true);
             File.WriteAllText(filePath, json);
 
-            Debug.Log("Profile Saved to: " + filePath);
         }
-        else
-        {
-            Debug.LogError("Profile is null! Cannot save.");
-        }
+        else { }
     }
 
     public Player LoadProfile()
@@ -110,13 +99,11 @@ public class PlayerProfileManager : MonoBehaviour
         {
             string json = File.ReadAllText(filePath);
             Player profile = JsonUtility.FromJson<Player>(json);
-            Debug.Log("Profile Loaded: " + profile);
 
             return profile;
         }
         else
         {
-            Debug.LogError("File not found at: " + filePath);
             return null;
         }
     }
@@ -139,11 +126,7 @@ public class PlayerProfileManager : MonoBehaviour
 
             string json = JsonUtility.ToJson(currentProfile, true);
             File.WriteAllText(filePath, json);
-            Debug.Log("Profile Updated: " + filePath);
         }
-        else
-        {
-            Debug.LogError("Failed to load profile!");
-        }
+        else { }
     }
 }
