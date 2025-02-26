@@ -370,7 +370,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 125736699}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -21060.002}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -397,9 +397,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelManager: {fileID: 834801822}
   saveSystem: {fileID: 569231535}
+  scoreManager: {fileID: 793992605}
   scoreText: {fileID: 345620385}
   processText: {fileID: 1861591479}
   processFill: {fileID: 5225198}
+  nextScene: Finish_Window
 --- !u!1 &136589830
 GameObject:
   m_ObjectHideFlags: 0
@@ -3013,6 +3015,52 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1237137335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1237137336}
+  - component: {fileID: 1237137337}
+  m_Layer: 0
+  m_Name: '[TotalTime]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1237137336
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237137335}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1349133254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1237137337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237137335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0a35dc9029be5e4b9f64536c42a2615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  totalTime: 0
+  timeText: {fileID: 0}
 --- !u!1 &1297340298
 GameObject:
   m_ObjectHideFlags: 0
@@ -3261,6 +3309,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1349133254}
+  - component: {fileID: 1349133255}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3290,8 +3339,21 @@ Transform:
   - {fileID: 1804146526}
   - {fileID: 652063137}
   - {fileID: 793992604}
+  - {fileID: 1237137336}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1349133255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349133253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2df693c949857f468924fea33c791eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1398035920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4000,8 +4062,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   text: {fileID: 89809909}
   timer: 120
-  winScene: Finish_Window
   scoreManager: {fileID: 793992605}
+  totalTime: {fileID: 1237137337}
+  nextScene: Finish_Window
 --- !u!1001 &1858420536
 PrefabInstance:
   m_ObjectHideFlags: 0

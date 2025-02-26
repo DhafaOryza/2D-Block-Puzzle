@@ -2,8 +2,7 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using System.Collections;
+using System.Linq;
 
 [System.Serializable]
 public class GridSize
@@ -23,14 +22,18 @@ public class Level
 {
     public int levelNumber;
     public bool isLocked;
+    public bool unfinished;
+    public bool finished;
     public GridSize gridSize;
     public int targetPoint;
     public int star;
 
-    public Level(int levelNumber, bool isLocked, int gridX, int gridY, int targetPoint, int star)
+    public Level(int levelNumber, bool isLocked, bool unfinished, bool finished, int gridX, int gridY, int targetPoint, int star)
     {
         this.levelNumber = levelNumber;
         this.isLocked = isLocked;
+        this.unfinished = unfinished;
+        this.finished = finished;
         this.gridSize = new GridSize(gridX, gridY);
         this.targetPoint = targetPoint;
         this.star = star;
@@ -40,20 +43,30 @@ public class Level
 [System.Serializable]
 public class LevelCollection
 {
-    public List<Level> levelCollection = new List<Level>();
+    public List<Level> Campground = new List<Level>();
+    public List<Level> Beach = new List<Level>();
+    public List<Level> Farm = new List<Level>();
 }
 
 public class LevelManager : MonoBehaviour
 {
-    public LevelCollection levelCollection;
-    public ScoreManager scoreManager;
-    public SaveSystem saveSystem;
-    private string filePath;
-    public Text levelText;
-    public Button nextButton;
+    public static LevelManager Instance { get; set; }
 
-    private void Start()
+    [Header("Build Index: 1")]
+    public LevelCollection levelCollection;
+    private string filePath;
+
+    private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         CopyDefaultProfile();
 
         // Set the file path to persistentDataPath
@@ -61,15 +74,6 @@ public class LevelManager : MonoBehaviour
 
         LoadLevels();
 
-        Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.name == "Game_Window")
-        {
-            levelText.text = levelCollection.levelCollection[saveSystem.LoadLevelIndex()].levelNumber.ToString();
-        }
-        else if (currentScene.name == "Win_Window" || currentScene.name == "Finish_Window")
-        {
-            UnlockNextLevel();
-        }
     }
 
     private void CopyDefaultProfile()
@@ -97,59 +101,19 @@ public class LevelManager : MonoBehaviour
 
             // Write the copied file to persistentDataPath
             File.WriteAllText(filePath, jsonData);
-            Debug.Log("Default profile copied to: " + filePath);
-        }
-        else
-        {
-            StartCoroutine(UpdateLocalData());
-        }
-
-        IEnumerator UpdateLocalData()
-        {
-            yield return new WaitForEndOfFrame();
-
-            string jsonData = File.ReadAllText(filePath);
-            LevelCollection data = JsonUtility.FromJson<LevelCollection>(jsonData);
-
-            string jsonDefaultData = File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "levels.json"));
-            LevelCollection defaultData = JsonUtility.FromJson<LevelCollection>(jsonDefaultData);
-
-            foreach (var localData in data.levelCollection)
-            {
-                foreach (var streamingData in defaultData.levelCollection)
-                {
-                    if (localData.gridSize != streamingData.gridSize)
-                    {
-                        LoadLevels();
-
-                        foreach (var level in levelCollection.levelCollection)
-                        {
-                            level.gridSize = streamingData.gridSize;
-                            SaveLevels();
-
-                            yield return null;
-                        }
-                    }
-                    else if (localData.gridSize == streamingData.gridSize)
-                    {
-                        Debug.Log("The data is updated");
-                    }
-                }
-            }
         }
     }
 
     // Create a new level or update it if it already exists
-    public void AddLevel(int levelNumber, bool isLocked, int gridX, int gridY, int targetPoint, int star)
+    public void AddLevel(int indexCollection, int levelNumber, bool isLocked, bool unfinished, bool finished, int gridX, int gridY, int targetPoint, int star)
     {
         // Check if the level already exists
-        Level existingLevel = GetLevel(levelNumber);
+        Level existingLevel = GetLevel(indexCollection, levelNumber);
 
         if (existingLevel != null)
         {
             // Update the existing level
-            UpdateLevel(levelNumber, isLocked, gridX, gridY);
-            Debug.Log($"Level {levelNumber} updated.");
+            UpdateLevel(indexCollection, levelNumber, isLocked, gridX, gridY);
         }
         else
         {
@@ -159,24 +123,41 @@ public class LevelManager : MonoBehaviour
                 levelCollection = new LevelCollection();
             }
 
-            // Add a new level
-            Level newLevel = new Level(levelNumber, isLocked, gridX, gridY, targetPoint, star);
-            levelCollection.levelCollection.Add(newLevel);
-            SaveLevels();
-            Debug.Log($"Level {levelNumber} added.");
+            // Determine the correct list based on indexCollection
+            List<Level> targetList = GetLevelListByIndex(indexCollection);
+
+            if (targetList != null)
+            {
+                // Add a new level
+                Level newLevel = new Level(levelNumber, isLocked, unfinished, finished, gridX, gridY, targetPoint, star);
+                targetList.Add(newLevel);
+                SaveLevels();
+            }
+            else
+            {
+                Debug.LogError("Invalid indexCollection: " + indexCollection);
+            }
         }
     }
 
     // Get a specific level by its number
-    public Level GetLevel(int levelNumber)
+    public Level GetLevel(int indexCollection, int levelNumber)
     {
-        return levelCollection?.levelCollection.Find(level => level.levelNumber == levelNumber);
+        List<Level> targetList = GetLevelListByIndex(indexCollection);
+
+        if (targetList == null)
+        {
+            Debug.LogError($"Invalid indexCollection: {indexCollection}");
+            return null;
+        }
+
+        return targetList.Find(level => level.levelNumber == levelNumber);
     }
 
     // Update a specific level's information
-    public void UpdateLevel(int levelNumber, bool isLocked, int gridX, int gridY)
+    public void UpdateLevel(int indexCollection, int levelNumber, bool isLocked, int gridX, int gridY)
     {
-        Level levelToUpdate = GetLevel(levelNumber);
+        Level levelToUpdate = GetLevel(indexCollection, levelNumber);
 
         if (levelToUpdate != null)
         {
@@ -184,37 +165,43 @@ public class LevelManager : MonoBehaviour
             levelToUpdate.gridSize.x = gridX;
             levelToUpdate.gridSize.y = gridY;
             SaveLevels();
-            Debug.Log($"Level {levelNumber} updated.");
         }
-        else
-        {
-            Debug.LogError("Level not found!");
-        }
+        else { }
     }
 
     // Delete a level by its number
-    public void DeleteLevel(int levelNumber)
+    public void DeleteLevel(int indexCollection, int levelNumber)
     {
-        Level levelToDelete = GetLevel(levelNumber);
+        Level levelToDelete = GetLevel(indexCollection, levelNumber);
+
+        List<Level> targetList = GetLevelListByIndex(indexCollection);
+
+        if (targetList == null)
+        {
+            Debug.LogError($"Invalid indexCollection: {indexCollection}");
+        }
 
         if (levelToDelete != null)
         {
-            levelCollection.levelCollection.Remove(levelToDelete);
+            targetList.Remove(levelToDelete);
             SaveLevels();
-            Debug.Log($"Level {levelNumber} deleted.");
         }
-        else
-        {
-            Debug.LogError("Level not found!");
-        }
+        else { }
+    }
+
+    // reset all data
+    public void ResetAllLevelData()
+    {
+        File.Delete(filePath);
+
+        CopyDefaultProfile();
     }
 
     // Save levels to a JSON file
-    private void SaveLevels()
+    public void SaveLevels()
     {
         if (levelCollection == null)
         {
-            Debug.LogError("Level collection is null! Cannot save.");
             return;
         }
 
@@ -223,7 +210,6 @@ public class LevelManager : MonoBehaviour
 
         // Write the JSON data to the file
         File.WriteAllText(filePath, json);
-        Debug.Log("Levels saved to: " + filePath);
     }
 
     // Load levels from a JSON file
@@ -234,71 +220,34 @@ public class LevelManager : MonoBehaviour
             // Read the JSON data from the file
             string json = File.ReadAllText(filePath);
             levelCollection = JsonUtility.FromJson<LevelCollection>(json);
-            Debug.Log("Levels loaded from file.");
         }
         else
         {
             levelCollection = new LevelCollection();  // Initialize an empty collection if no file exists
-            Debug.Log("No saved data found, initializing empty level collection.");
         }
     }
 
     // Get all levels
     public List<Level> GetAllLevels()
     {
-        return levelCollection?.levelCollection ?? new List<Level>();
+        if (levelCollection == null)
+            return new List<Level>();
+
+        return levelCollection.GetType()
+                              .GetProperties()
+                              .Where(prop => prop.PropertyType == typeof(List<Level>))
+                              .SelectMany(prop => (List<Level>)prop.GetValue(levelCollection))
+                              .ToList();
     }
 
-    // Unlock the next level after winning
-    public void UnlockNextLevel()
+    public List<Level> GetLevelListByIndex(int index)
     {
-        StartCoroutine(CheckTargetPointReached());
-    }
-
-    IEnumerator CheckTargetPointReached()
-    {
-        yield return new WaitForEndOfFrame();
-
-        int currentLevelIndex = saveSystem.LoadLevelIndex();
-
-        if (currentLevelIndex < 0 || currentLevelIndex >= levelCollection.levelCollection.Count)
+        return index switch
         {
-            Debug.LogError($"Invalid level index: {currentLevelIndex}. Ensure it’s within range.");
-            yield break;
-        }
-
-        int targetPoint = levelCollection.levelCollection[currentLevelIndex].targetPoint;
-
-        // Keep checking until we reach the target
-        while (scoreManager.totalScores.currentScores < targetPoint)
-        {
-            int currentScores = scoreManager.totalScores.currentScores;
-            Debug.Log($"Current Level Index: {currentLevelIndex}, Target Point: {targetPoint}, Current Scores: {currentScores}");
-
-            nextButton.gameObject.SetActive(false);
-
-            // Wait a frame before checking again
-            yield return null;
-        }
-
-        // When the target point is reached, update the level information
-        Debug.Log("Target reached! Updating level progress...");
-        levelCollection.levelCollection[currentLevelIndex].star = 3;
-
-        if (levelCollection.levelCollection[currentLevelIndex].star == 3)
-        {
-            if (currentLevelIndex + 1 < levelCollection.levelCollection.Count)
-            {
-                levelCollection.levelCollection[currentLevelIndex + 1].isLocked = false;
-                nextButton.gameObject.SetActive(true);
-                SaveLevels();
-                Debug.Log("Next level unlocked.");
-            }
-            else
-            {
-                nextButton.gameObject.SetActive(false);
-                Debug.LogWarning("No more levels to unlock.");
-            }
-        }
+            0 => levelCollection.Campground,
+            1 => levelCollection.Beach,
+            2 => levelCollection.Farm,
+            _ => null,
+        };
     }
 }

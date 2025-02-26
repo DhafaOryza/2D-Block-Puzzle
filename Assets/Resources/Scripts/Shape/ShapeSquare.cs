@@ -42,7 +42,6 @@ public class ShapeSquare : MonoBehaviour
     {
         if (collider.CompareTag("Tile"))
         {
-            Debug.Log("Hit Tile");
             if (GetComponentInParent<DragDrop>().isPlaced)
             {
                 DeactivateShape();
@@ -54,7 +53,6 @@ public class ShapeSquare : MonoBehaviour
     {
         if (collider.CompareTag("Tile"))
         {
-            Debug.Log("Hit Tile");
             if (GetComponentInParent<DragDrop>().isPlaced)
             {
                 DeactivateShape();

@@ -34,7 +34,6 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        // Debug.Log("OnBeginDrag");
         GetComponent<Shape>().startPosition = rectTransform.localPosition;
         GetComponent<Shape>().shapeDragable = true;
         rectTransform.localScale = dragScale;
@@ -55,10 +54,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
         isDragging = false;
     }
 
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        // Debug.Log("OnPointerDown");
-    }
+    public void OnPointerDown(PointerEventData eventData) { }
 
     public void RotateShape()
     {
@@ -78,7 +74,6 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     private void IndexingSquare()
     {
         char firstChar = shape.currentShapeData.name[0];
-        Debug.Log(firstChar);
 
         float rotationZ = rectTransform.rotation.eulerAngles.z;
 

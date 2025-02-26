@@ -53,7 +53,6 @@ public class ShapeStorage : MonoBehaviour
             }
         }
 
-        Debug.LogError("There is no selected shape!");
         return null;
     }
 

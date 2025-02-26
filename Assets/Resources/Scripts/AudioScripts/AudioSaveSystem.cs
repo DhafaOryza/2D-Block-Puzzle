@@ -63,7 +63,6 @@ public class AudioSaveSystem : MonoBehaviour
 
             // Write the copied file to persistentDataPath
             File.WriteAllText(filePath, jsonData);
-            Debug.Log("Default profile copied to: " + filePath);
         }
     }
 
@@ -75,7 +74,6 @@ public class AudioSaveSystem : MonoBehaviour
         // Write the JSON data to the file
         File.WriteAllText(filePath, json);
 
-        Debug.Log("Settings Saved: " + filePath);
     }
 
     public AudioSettings LoadSettings()
@@ -89,12 +87,10 @@ public class AudioSaveSystem : MonoBehaviour
             // Deserialize the JSON data into an AudioSettings object
             AudioSettings loadedSettings = JsonUtility.FromJson<AudioSettings>(json);
 
-            Debug.Log("Settings Loaded from: " + filePath);
             return loadedSettings;
         }
         else
         {
-            Debug.LogWarning("No settings file found. Loading defaults.");
             return null;  // Return null if no file exists (defaults will be used)
         }
     }

@@ -17,8 +17,9 @@ public class TotalScores
 
 public class ScoreManager : MonoBehaviour
 {
+    [Header("Build Index: 3")]
     public TotalScores totalScores;
-    public Text scoreText;
+    public Scores scores;
     private string filePath;
 
     void Start()
@@ -32,13 +33,9 @@ public class ScoreManager : MonoBehaviour
         totalScores = LoadScore();
 
         Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.name == "Game_Window")
+        if (currentScene.buildIndex == 3)
         {
             ResetScore();
-        }
-        else if (currentScene.name == "Win_Window" || currentScene.name == "Finish_Window")
-        {
-            scoreText.text = totalScores.currentScores.ToString();
         }
     }
 
@@ -67,16 +64,15 @@ public class ScoreManager : MonoBehaviour
 
             // Write the copied file to persistentDataPath
             File.WriteAllText(filePath, jsonData);
-            Debug.Log("Default profile copied to: " + filePath);
         }
     }
 
     public void SaveTotalScore()
     {
-        if (scoreText != null)
+        if (scores != null)
         {
             // Parse the score from the UI text and save it
-            totalScores.currentScores = int.Parse(scoreText.text);
+            totalScores.currentScores = scores.currentScore;
             SaveScore();
         }
     }
@@ -90,7 +86,6 @@ public class ScoreManager : MonoBehaviour
         // Write the JSON data to the file
         File.WriteAllText(filePath, json);
 
-        Debug.Log("Score saved to: " + filePath);
     }
 
     // Load scores from the JSON file
@@ -103,7 +98,6 @@ public class ScoreManager : MonoBehaviour
 
             // Deserialize the JSON data into TotalScores object
             TotalScores loadedScores = JsonUtility.FromJson<TotalScores>(json);
-            Debug.Log("Scores loaded from: " + filePath);
             return loadedScores;
         }
         else
@@ -111,7 +105,6 @@ public class ScoreManager : MonoBehaviour
             // If no score file exists, initialize with 0 and save it
             TotalScores newScores = new TotalScores(0);
             SaveScore();  // Save the initial score
-            Debug.Log("No score file found. Initialized and saved new score.");
             return newScores;
         }
     }
@@ -121,11 +114,6 @@ public class ScoreManager : MonoBehaviour
     {
         totalScores.currentScores = 0;
         SaveScore();
-        if (scoreText != null)
-        {
-            scoreText.text = totalScores.currentScores.ToString();
-        }
-        Debug.Log("Score reset to 0");
     }
 
     // Multiply the current score by 2
@@ -133,10 +121,5 @@ public class ScoreManager : MonoBehaviour
     {
         totalScores.currentScores *= 2;
         SaveScore();
-        if (scoreText != null)
-        {
-            scoreText.text = totalScores.currentScores.ToString();
-        }
-        Debug.Log("Score multiplied");
     }
 }

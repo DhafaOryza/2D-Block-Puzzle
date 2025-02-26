@@ -74,7 +74,6 @@ public class ComboManager : MonoBehaviour
         comboMeter = Mathf.Clamp(comboMeter, 0, comboThreshold + comboRanks[rankS]);
         comboDecayTimer = comboDecayDelay;
 
-        Debug.Log($"Combo Meter: {comboMeter} | Rank: {currentComboRankSprites} | Points awarded: {points} | Multiplier: x{multiplier}");
     }
 
     private void DecayComboMeter()
@@ -94,7 +93,6 @@ public class ComboManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"Current Combo Rank: {currentComboRankSprites}");
     }
 
     // Reset the combo
@@ -102,7 +100,6 @@ public class ComboManager : MonoBehaviour
     {
         comboMeter = 0;
         currentComboRankSprites = rankD;
-        Debug.Log("Combo reset!");
         UpdateParticleSystem();  // Reset particle system sprite when combo is reset
     }
 
@@ -130,12 +127,8 @@ public class ComboManager : MonoBehaviour
                     // Optionally set the frame over time if needed
                     textureSheetAnimation.frameOverTime = new ParticleSystem.MinMaxCurve(spriteIndex);
 
-                    Debug.Log($"Updated Particle System with sprite from texture sheet (Frame: {spriteIndex}).");
                 }
-                else
-                {
-                    Debug.LogWarning("Sprite not found in the texture sheet.");
-                }
+                else { }
             }
         }
     }

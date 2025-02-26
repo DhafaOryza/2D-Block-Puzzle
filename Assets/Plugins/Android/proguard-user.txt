@@ -1,0 +1,29 @@
+# Keep everything from Google Play Games libraries
+-keep class com.google.android.gms.games.** { *; }
+
+# Keep everything from Google Play Services Common API libraries
+-keep class com.google.android.gms.common.api.** { *; }
+
+# Keep annotations
+-keepattributes *Annotation*
+
+# Prevent warnings related to Google Play Services
+-dontwarn com.google.android.gms.**
+
+# Keep class members that are required for serialization/deserialization
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# Ensure ProGuard does not obfuscate Firebase dependencies (if used)
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.firebase.**
+
+# Ensure ProGuard does not strip Unity Ads or Unity-related components
+-keep class com.unity3d.ads.** { *; }
+-dontwarn com.unity3d.ads.**
+
+# Prevent obfuscation of public APIs
+-keep public class * {
+    public protected *;
+}
