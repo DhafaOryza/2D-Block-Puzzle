@@ -3,7 +3,7 @@
   <uses-sdk android:minSdkVersion="21" />
   <application>
     <uses-library android:required="false" android:name="org.apache.http.legacy" />
-    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-4979578833618790~8888127464" />
-    <meta-data android:name="com.google.unity.ads.UNITY_VERSION" android:value="2022.3.8f1" />
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5562001643769064~1795902240" />
+    <meta-data android:name="com.google.unity.ads.UNITY_VERSION" android:value="6000.0.31f1" />
   </application>
 </manifest>

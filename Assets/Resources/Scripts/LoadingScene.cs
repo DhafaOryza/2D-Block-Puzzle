@@ -3,10 +3,15 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using GooglePlayGames;
+using GooglePlayGames.BasicApi;
 
 public class LoadingScene : MonoBehaviour
 {
     public Image loadingFill;
+
+    public GameObject loading;
+    public Button logInButton;
+
     [Header("Build Index: 2")]
     [SerializeField] private GameObject touchToStartUI;
     private bool isLoadingComplete = false;
@@ -17,10 +22,20 @@ public class LoadingScene : MonoBehaviour
 
         if (currentScene.buildIndex == 0)
         {
-            if (PlayGamesPlatform.Instance.IsAuthenticated())
+            PlayGamesPlatform.Instance.Authenticate(status =>
             {
-                LoadScene(1);
-            }
+                if (status == SignInStatus.Success)
+                {
+                    loading.SetActive(true);
+                    logInButton.gameObject.SetActive(false);
+                    LoadScene(1);
+                }
+                else
+                {
+                    loading.SetActive(true);
+                    logInButton.gameObject.SetActive(false);
+                }
+            });
         }
         else if (currentScene.buildIndex == 2)
         {

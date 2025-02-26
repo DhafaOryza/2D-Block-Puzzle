@@ -1,12 +1,9 @@
 fileFormatVersion: 2
-guid: 1d06ef613dfec4baa88b56aeef69cd9c
+guid: 2f22ea86f822b18418f40ce6d6ade3d7
 labels:
 - gvh
-- gvh_version-9.4.0
-- gvhp_exportpath-Plugins/Android/GoogleMobileAdsPlugin.androidlib/project.properties
-timeCreated: 1427838343
-licenseType: Free
 DefaultImporter:
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

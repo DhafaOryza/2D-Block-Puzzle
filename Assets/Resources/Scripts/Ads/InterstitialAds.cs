@@ -9,9 +9,9 @@ public class InterstitialAds : MonoBehaviour
 
     // These ad units are configured to always serve test ads.
 #if UNITY_ANDROID
-    private string _adUnitId = "ca-app-pub-4979578833618790/6820094252";
+    private string _adUnitId = "ca-app-pub-5562001643769064/9088170532";
 #else
-  private string _adUnitId = "unused";
+    private string _adUnitId = "unused";
 #endif
 
     private InterstitialAd _interstitialAd;

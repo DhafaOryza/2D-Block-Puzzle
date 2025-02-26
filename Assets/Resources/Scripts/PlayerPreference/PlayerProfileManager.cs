@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using GooglePlayGames;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -33,6 +34,9 @@ public class PlayerProfileManager : MonoBehaviour
         CopyDefaultProfile();
 
         profile = LoadProfile();
+        profile.playerName = PlayGamesPlatform.Instance.GetUserDisplayName();
+        SaveProfile(profile);
+
         namePlayerText.text = profile.playerName;
     }
 

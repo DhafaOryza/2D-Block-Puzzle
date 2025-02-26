@@ -58,12 +58,12 @@ MonoBehaviour:
   shapeDragable: 1
   shapeActive: 1
   sprites:
-  - {fileID: 21300000, guid: f152d0a59901e314f9564d84c779e28d, type: 3}
-  - {fileID: 21300000, guid: 3f2fc9373d6694c49bb721af14fb3111, type: 3}
-  - {fileID: 21300000, guid: 32cae31defca86b4e8d652bafe5f5c33, type: 3}
-  - {fileID: 21300000, guid: 24d4387bf922210499c181d91ec820fe, type: 3}
-  - {fileID: 21300000, guid: be1fce7376be4cd43b531590c126bd2f, type: 3}
-  - {fileID: 21300000, guid: e240e4a5f282b32479c6dc07bea2a0b7, type: 3}
+  - {fileID: 21300000, guid: 86a092920ccbdb04d823d6a207cf6a12, type: 3}
+  - {fileID: 21300000, guid: a0d13a150713e7f42a019d1daf29eb92, type: 3}
+  - {fileID: 21300000, guid: be2c7ca6db7a0f848bc107cc25c207a4, type: 3}
+  - {fileID: 21300000, guid: 74407a94fb4999441be16c843aabbd36, type: 3}
+  - {fileID: 21300000, guid: 7b61c643e34940d439bea352d6aff0ef, type: 3}
+  - {fileID: 21300000, guid: c88fbf25647e6d4438f4a2e86b8b3f54, type: 3}
   colorsIndex: 
 --- !u!114 &-763536846930585308
 MonoBehaviour:

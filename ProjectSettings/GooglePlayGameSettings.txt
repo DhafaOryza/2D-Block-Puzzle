@@ -1,2 +1,9 @@
 lastUpgrade=20000
 proj.pluginVersion=2.0.0
+proj.AppId=892778030649
+and.BundleId=com.sleepermanz.BlockFlow
+proj.classDir=Assets
+proj.ConstantsClassName=GPGSIds
+and.ResourceData=%3c%21--+Google+Play+game+services+IDs.+Save+this+file+as+res%2fvalues%2fgames-ids.xml+in+your+project.+--%3e%0d%0a%3cresources%3e%0d%0a%3c%21--+app_id+--%3e%0d%0a%3cstring+name%3d%22app_id%22+translatable%3d%22false%22%3e892778030649%3c%2fstring%3e%0d%0a%3c%21--+package_name+--%3e%0d%0a%3cstring+name%3d%22package_name%22+translatable%3d%22false%22%3ecom.sleepermanz.BlockFlow%3c%2fstring%3e%0d%0a%3c%2fresources%3e
+and.ClientId=892778030649-5rorvv7qeqg1r4hgh2g8flnsktqhn7qv.apps.googleusercontent.com
+android.SetupDone=true

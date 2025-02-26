@@ -6,9 +6,9 @@ public class BannerAds : MonoBehaviour
 {
     // These ad units are configured to always serve test ads.
 #if UNITY_ANDROID
-    private string _adUnitId = "ca-app-pub-4979578833618790/8601187002";
+    private string _adUnitId = "ca-app-pub-5562001643769064/8901154038";
 #else
-  private string _adUnitId = "unused";
+    private string _adUnitId = "unused";
 #endif
 
     BannerView _bannerView;

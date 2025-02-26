@@ -1,20 +1,17 @@
 fileFormatVersion: 2
-guid: 61128ff4560e43ddb606dc203efe7799
+guid: 4ed6c7a6995e80b4faaeed51b2b9b4d9
 labels:
-- gvh
-- gvh_version-2.0.0
+- gvh_version-1.2.183
 - gvhp_exportpath-ExternalDependencyManager/Editor/Google.VersionHandler.dll
+- gvh
 - gvhp_targets-editor
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
   iconMap: {}
   executionOrder: {}
-  defineConstraints: []
   isPreloaded: 0
   isOverridable: 0
-  isExplicitlyReferenced: 0
-  validateReferences: 1
   platformData:
   - first:
       Any: 
