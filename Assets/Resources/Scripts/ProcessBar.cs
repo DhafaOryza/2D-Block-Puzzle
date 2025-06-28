@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class ProcessBar : MonoBehaviour
 {
@@ -76,8 +77,9 @@ public class ProcessBar : MonoBehaviour
     {
         scoreManager.SaveTotalScore();
         Time.timeScale = 0f;
-        AdsManager.Instance.interstitialAds.ShowInterstitialAd();
-        AdsManager.Instance.interstitialAds.IndexScene = this.indexScene;
+
+        int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        LoadingAnimation.Instance.StartLoadScene(nextSceneIndex);
     }
 
     private void UpdateTextPosition(float fillAmount)

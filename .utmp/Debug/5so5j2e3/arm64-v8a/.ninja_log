@@ -1,5 +1,5 @@
 # ninja log v5
-2	6369	7572302634464657	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	98de6c5f6d4e7645
-6370	9051	7572302661786255	D:/UnityProject/2D-Block-Puzzle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/5so5j2e3/obj/arm64-v8a/libswappywrapper.so	caa7605702817e79
 127	2901	7572307537096649	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	98de6c5f6d4e7645
 2901	4746	7572307555565676	D:/UnityProject/2D-Block-Puzzle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/5so5j2e3/obj/arm64-v8a/libswappywrapper.so	caa7605702817e79
+87	1484	7725379883863481	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	98de6c5f6d4e7645
+1484	3974	7725379901639090	D:/UnityProject/2D-Block-Puzzle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/5so5j2e3/obj/arm64-v8a/libswappywrapper.so	caa7605702817e79

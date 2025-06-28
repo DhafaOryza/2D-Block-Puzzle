@@ -1,13 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class SwipeController : MonoBehaviour
 {
-    [Header("Game Object")]
-    public GameObject campMapName;
-    public GameObject beachMapName;
-    public GameObject farmMapName;
-    public Transform parentMapName;
+    [Header("Map Name References")]
+    [SerializeField] private List<string> _mapsName = new List<string>();
+    [SerializeField] private Text _mapText;
 
     public Button nextBtn, previousBtn;
 
@@ -39,17 +38,17 @@ public class SwipeController : MonoBehaviour
     {
         if (CurrentTheme == 0)
         {
-            campMapName.transform.SetAsLastSibling();
+            _mapText.text = _mapsName[CurrentTheme];
             IndexLevelCollection.Instance.levelIndexCollection = CurrentTheme;
         }
         else if (CurrentTheme == 1)
         {
-            beachMapName.transform.SetAsLastSibling();
+            _mapText.text = _mapsName[CurrentTheme];
             IndexLevelCollection.Instance.levelIndexCollection = CurrentTheme;
         }
         else if (CurrentTheme == 2)
         {
-            farmMapName.transform.SetAsLastSibling();
+            _mapText.text = _mapsName[CurrentTheme];
             IndexLevelCollection.Instance.levelIndexCollection = CurrentTheme;
         }
     }

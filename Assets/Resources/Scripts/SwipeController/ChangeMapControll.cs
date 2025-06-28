@@ -9,7 +9,7 @@ public class ChangeMapControll : MonoBehaviour
     [SerializeField] private GameObject farmMap;
     [SerializeField] private Transform parentMap;
 
-    void Awake()
+    void Start()
     {
         // Subscribe to the event
         IndexLevelCollection.OnLevelIndexChanged += OnLevelIndexChanged;

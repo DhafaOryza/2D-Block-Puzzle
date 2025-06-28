@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.IO;
-using GooglePlayGames;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,7 +8,6 @@ using UnityEngine.UI;
 [Serializable]
 public class Player
 {
-    public string playerName;
     public int currency;
     public int highScore;
 
@@ -24,7 +22,7 @@ public class PlayerProfileManager : MonoBehaviour
 {
     [Header("Build Index: 1")]
     public Player profile;
-    public Text namePlayerText;
+
     [Header("Build Index: 4 || 5")]
     public ScoreManager scoreManager;
 
@@ -34,10 +32,7 @@ public class PlayerProfileManager : MonoBehaviour
         CopyDefaultProfile();
 
         profile = LoadProfile();
-        profile.playerName = PlayGamesPlatform.Instance.GetUserDisplayName();
         SaveProfile(profile);
-
-        namePlayerText.text = profile.playerName;
     }
 
     // This method checks if Player.json exists in persistentDataPath. If not, copy from StreamingAssets.
