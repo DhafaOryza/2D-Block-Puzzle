@@ -28,6 +28,7 @@ public class LoadingScene : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    [System.Obsolete]
     void Start()
     {
         Scene currentScene = SceneManager.GetActiveScene();
@@ -65,8 +66,11 @@ public class LoadingScene : MonoBehaviour
         }
     }
 
+    [System.Obsolete]
     IEnumerator LoadSceneAsyncToGame(int sceneId)
     {
+        if (Time.timeScale == 0f) Time.timeScale = 1f;
+
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneId);
         operation.allowSceneActivation = false;
 
@@ -102,6 +106,9 @@ public class LoadingScene : MonoBehaviour
 
         float endDuration = _animation.GetClip("Blank Animation End").length;
         yield return new WaitForSeconds(endDuration);
+
+        // Calling Start Signal
+        FindObjectOfType<StartSignal>().Strating();
 
         Destroy(gameObject);
     }
