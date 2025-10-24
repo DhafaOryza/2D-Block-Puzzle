@@ -5,22 +5,22 @@ using UnityEngine.UI;
 
 public class StartSignal : MonoBehaviour
 {
+    public static StartSignal Instance { get; set; }
+
     [SerializeField] private Animation _animation;
     [SerializeField] private Countdown _countdown;
-    [SerializeField] private List<Image> _images = new List<Image>();
-    private int indexImage = 0;
 
-    void Start()
+    void Awake()
     {
-        StartCoroutine(Starting());
+        Instance = this;
     }
 
-    public void IncreaseIndexImage()
+    public void Strating()
     {
-        indexImage++;
+        StartCoroutine(StartingCoroutine());
     }
 
-    private IEnumerator Starting()
+    private IEnumerator StartingCoroutine()
     {
         _animation.Play();
 

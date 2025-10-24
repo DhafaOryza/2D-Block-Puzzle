@@ -1,0 +1,5 @@
+# ninja log v5
+778	933	7822069289624931	D:/UnityProject/2D-Block-Puzzle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/69384s2c/obj/arm64-v8a/libswappywrapper.so	1e2a808a1eeb66fc
+1	776	7822069288139023	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	b91d68a3e7c593e1
+3	41935	7828038088799590	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	b91d68a3e7c593e1
+41936	50714	7828038180472272	D:/UnityProject/2D-Block-Puzzle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/69384s2c/obj/arm64-v8a/libswappywrapper.so	1e2a808a1eeb66fc

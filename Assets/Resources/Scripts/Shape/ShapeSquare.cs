@@ -9,7 +9,7 @@ public class ShapeSquare : MonoBehaviour
     {
         occupiedImage.gameObject.SetActive(false);
     }
-    
+
     void Update()
     {
         if (GetComponentInParent<Shape>().shapeActive == false)
@@ -35,6 +35,7 @@ public class ShapeSquare : MonoBehaviour
     public void ActivateShape()
     {
         gameObject.GetComponent<BoxCollider2D>().enabled = true;
+        if (gameObject.activeSelf == true) return;
         gameObject.SetActive(true);
     }
 
