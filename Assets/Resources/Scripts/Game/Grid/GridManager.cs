@@ -14,6 +14,7 @@ public class GridManager : MonoBehaviour
     public int UnityGridSize { get { return unityGridSize; } }
     public new ParticleSystem particleSystem;
     public GameObject smokeAnimation;
+    public Transform mainCanvas;
 
     readonly List<Vector2> validPositions = new();
     readonly Dictionary<Vector2Int, Node> grid = new();
@@ -269,7 +270,7 @@ public class GridManager : MonoBehaviour
             matchedSquare.ClearOccupied();
 
             Vector2 matchedPosition = matchedSquare.transform.position;
-            Instantiate(smokeAnimation, matchedPosition, Quaternion.identity);
+            Instantiate(smokeAnimation, matchedPosition, Quaternion.identity, mainCanvas);
         }
 
         // Instantiate the particle system at the center of the matched blocks

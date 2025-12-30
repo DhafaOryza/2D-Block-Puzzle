@@ -1374,7 +1374,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 423, y: 1010.88007}
+  m_AnchoredPosition: {x: 423.00006, y: 1010.8802}
   m_SizeDelta: {x: 88, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &449706601
@@ -3852,7 +3852,8 @@ MonoBehaviour:
   unityGridSize: 90
   gridSquare: {fileID: 6434406852602188953, guid: c8a6e50805e8d8b42bbd48351585bac2, type: 3}
   particleSystem: {fileID: 2155070651257679272, guid: f733d2b6e61455245841041644f7d188, type: 3}
-  smokeAnimation: {fileID: 5144076793474639156, guid: 698cb09b213ded34696de956ad8a67ef, type: 3}
+  smokeAnimation: {fileID: 238856150474638800, guid: 4ef526b4309224d4a8cd3c62996af0b4, type: 3}
+  mainCanvas: {fileID: 310614294}
 --- !u!1 &1405688450
 GameObject:
   m_ObjectHideFlags: 0
@@ -3947,7 +3948,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 830.7}
+  m_AnchoredPosition: {x: 0, y: 830.7001}
   m_SizeDelta: {x: 2136, y: 151.23047}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1417019805
@@ -4288,7 +4289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 959.39996}
+  m_AnchoredPosition: {x: 0, y: 959.4001}
   m_SizeDelta: {x: 366.1, y: 87.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1488901777
